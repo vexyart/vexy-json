@@ -1329,11 +1329,11 @@ like <code>parse_with_options</code>.</p>
 <code>float</code>, <code>bool</code> and <code>None</code>. Other types, including tuples, raise <code>TypeError</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Escaping in compact output</p>
+</div>
 <p>Without <code>indent</code>, <code>dumps</code> does not escape string contents. A string that
 contains <code>"</code> or a newline produces invalid JSON. With <code>indent</code>, strings are
 escaped. Use the standard library's <code>json.dumps</code> when your data may contain
 such characters.</p>
-</div>
 <h2 id="streaming">Streaming<a aria-label="Permanent link" class="headerlink" href="#streaming" title="Permanent link">&para;</a></h2>
 <p><code>StreamingParser</code> reads values one at a time from a file-like object. Its
 constructor takes the same keyword options as <code>parse_with_options</code>, and it

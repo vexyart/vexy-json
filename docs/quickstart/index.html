@@ -1181,8 +1181,8 @@ at the first character.</p>
 <p>Prerequisite: the <code>vexy-json</code> binary is installed (see
 <a href="../installation/">Installation</a>).</p>
 <ol>
-<li>
-<p>Parse the file:</p>
+<li>Parse the file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vexy-json<span class="w"> </span>settings.conf
 </code></pre></div>
 <p>The result is pretty-printed JSON on standard output:</p>
@@ -1195,20 +1195,18 @@ at the first character.</p>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">}</span>
 </code></pre></div>
-</li>
-<li>
-<p>Get the same value on one line with <code>--compact</code>:</p>
+<ol>
+<li>Get the same value on one line with <code>--compact</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vexy-json<span class="w"> </span>--compact<span class="w"> </span>settings.conf
 </code></pre></div>
-</li>
-<li>
-<p>Read from standard input instead of a file by leaving out the file name:</p>
+<ol>
+<li>Read from standard input instead of a file by leaving out the file name:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s2">"{a: 1, b: [2, 3,],}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>vexy-json<span class="w"> </span>-c
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"b"</span><span class="p">:[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]}</span>
 </code></pre></div>
-</li>
-</ol>
 <p>Object keys are stored in a hash map, so the order of keys in the output can
 differ from the order in the input.</p>
 <h2 id="in-rust">In Rust<a aria-label="Permanent link" class="headerlink" href="#in-rust" title="Permanent link">&para;</a></h2>

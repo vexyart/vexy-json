@@ -1249,18 +1249,16 @@ number.</p>
 <h2 id="rust-library">Rust library<a aria-label="Permanent link" class="headerlink" href="#rust-library" title="Permanent link">&para;</a></h2>
 <p>Prerequisites: a Rust toolchain with Cargo.</p>
 <ol>
-<li>
-<p>Add the crate to your project:</p>
+<li>Add the crate to your project:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cargo<span class="w"> </span>add<span class="w"> </span>vexy-json
 </code></pre></div>
 <p>Or add it to <code>Cargo.toml</code> by hand:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[dependencies]</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">vexy-json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
 </code></pre></div>
-</li>
-<li>
-<p>Build the project with <code>cargo build</code>.</p>
-</li>
+<ol>
+<li>Build the project with <code>cargo build</code>.</li>
 </ol>
 <p>The <code>vexy-json</code> crate re-exports the parser from <code>vexy-json-core</code>. Its default
 <code>serde</code> feature also pulls in <code>vexy-json-serde</code>. To build without it, turn off
@@ -1306,19 +1304,17 @@ default features:</p>
 <h2 id="command-line-tool">Command-line tool<a aria-label="Permanent link" class="headerlink" href="#command-line-tool" title="Permanent link">&para;</a></h2>
 <h3 id="with-cargo">With Cargo<a aria-label="Permanent link" class="headerlink" href="#with-cargo" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Install the CLI crate:</p>
+<li>Install the CLI crate:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cargo<span class="w"> </span>install<span class="w"> </span>vexy-json-cli
 </code></pre></div>
-</li>
-<li>
-<p>Check the installation:</p>
+<ol>
+<li>Check the installation:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-json<span class="w"> </span>--version
 </code></pre></div>
 <p>The command prints the program name and version, for example
-<code>vexy_json 1.5.13</code>.</p>
-</li>
-</ol>
+   <code>vexy_json 1.5.13</code>.</p>
 <h3 id="from-a-github-release">From a GitHub release<a aria-label="Permanent link" class="headerlink" href="#from-a-github-release" title="Permanent link">&para;</a></h3>
 <p>Each tagged release on the
 <a href="https://github.com/vexyart/vexy-json/releases">releases page</a> carries
@@ -1359,16 +1355,20 @@ selected by <code>uv python find --system --no-managed-python</code> and install
 <h2 id="webassembly-module">WebAssembly module<a aria-label="Permanent link" class="headerlink" href="#webassembly-module" title="Permanent link">&para;</a></h2>
 <p>The WebAssembly bindings are not published to npm. Use one of these sources:</p>
 <ul>
-<li><strong>Release archive.</strong> Each GitHub release has a
-  <code>vexy-json-wasm-&lt;version&gt;.tar.gz</code> asset with the <code>wasm-pack</code> output (<code>pkg/</code>).</li>
-<li><strong>Hosted copy.</strong> The documentation site serves the current build at
+<li>
+<p><strong>Release archive.</strong> Each GitHub release has a
+  <code>vexy-json-wasm-&lt;version&gt;.tar.gz</code> asset with the <code>wasm-pack</code> output (<code>pkg/</code>).</p>
+</li>
+<li>
+<p><strong>Hosted copy.</strong> The documentation site serves the current build at
   <code>https://vexy.dev/vexy-json/pkg/vexy_json_wasm.js</code>. The demo loads it from
-  there.</li>
+  there.</p>
+</li>
 <li>
 <p><strong>Build it yourself.</strong> Prerequisites: Rust with the
   <code>wasm32-unknown-unknown</code> target and
   <a href="https://rustwasm.github.io/wasm-pack/"><code>wasm-pack</code></a>.</p>
-<ol>
+</li>
 <li>
 <p>Run the build script from the repository root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./scripts/build-wasm.sh<span class="w"> </span>release
@@ -1376,10 +1376,8 @@ selected by <code>uv python find --system --no-managed-python</code> and install
 </li>
 <li>
 <p>Collect the output from <code>src_docs/md/pkg/</code>: <code>vexy_json_wasm.js</code>,
-   <code>vexy_json_wasm_bg.wasm</code>, the TypeScript declarations and
-   <code>package.json</code>.</p>
-</li>
-</ol>
+     <code>vexy_json_wasm_bg.wasm</code>, the TypeScript declarations and
+     <code>package.json</code>.</p>
 </li>
 </ul>
 <p>The build uses <code>wasm-pack build --target web</code>, so the module is an ES module
@@ -1387,13 +1385,13 @@ with a default <code>init</code> export. See <a href="../webassembly/">JavaScrip
 <h2 id="c-and-c-library">C and C++ library<a aria-label="Permanent link" class="headerlink" href="#c-and-c-library" title="Permanent link">&para;</a></h2>
 <p>Prerequisites: a Rust toolchain and a C or C++ compiler.</p>
 <ol>
-<li>
-<p>Build the library:</p>
+<li>Build the library:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cargo<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>-p<span class="w"> </span>vexy-json-c-api
 </code></pre></div>
 <p>Cargo writes <code>libvexy_json_c_api.a</code> and the platform's dynamic library
-(<code>libvexy_json_c_api.dylib</code>, <code>.so</code> or <code>.dll</code>) to <code>target/release/</code>.</p>
-</li>
+   (<code>libvexy_json_c_api.dylib</code>, <code>.so</code> or <code>.dll</code>) to <code>target/release/</code>.</p>
+<ol>
 <li>
 <p>Add <code>crates/c-api/include</code> to your include path. It holds <code>vexy_json.h</code>,
    which C and C++ code can include.</p>

@@ -1261,23 +1261,25 @@ open a pull request:</p>
 configuration is <code>src_docs/mkdocs.yml</code>. ProperDocs builds the GitHub Pages
 site in <code>docs/</code> with fly-january 0.4.0 or later (remote theme assets) and unbranded navigation.</p>
 <ol>
-<li>Edit or add a page in <code>src_docs/md/</code>. Add new pages to the <code>nav</code> list in
-   <code>src_docs/md/.nav.yml</code>.</li>
+<li>
+<p>Edit or add a page in <code>src_docs/md/</code>. Add new pages to the <code>nav</code> list in
+   <code>src_docs/md/.nav.yml</code>.</p>
+</li>
 <li>
 <p>Preview the site:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
 <p>The preview runs at <code>http://127.0.0.1:8000</code> and reloads on save.</p>
-</li>
-<li>
-<p>Build the site:</p>
+<ol>
+<li>Build the site:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./build.sh<span class="w"> </span>docs
 </code></pre></div>
 <p>This runs <code>src_docs/build.sh</code>, which builds in strict mode: any warning,
-such as a broken link between pages, fails the build. The result replaces
-the contents of <code>docs/</code>.</p>
-</li>
-</ol>
+   such as a broken link between pages, fails the build. The result replaces
+   the contents of <code>docs/</code>.</p>
 <p>Do not edit files in <code>docs/</code> by hand; the next build overwrites them. The
 <code>.github/workflows/docs.yml</code> workflow rebuilds <code>docs/</code> on every push to <code>main</code>
 that changes <code>src_docs/</code> or the WebAssembly sources, and commits the result.</p>
@@ -1287,20 +1289,22 @@ that changes <code>src_docs/</code> or the WebAssembly sources, and commits the 
 <code>src_docs/md/pkg/</code>. ProperDocs copies these files to <code>docs/</code> unchanged.</p>
 <p>To rebuild the bundle after changing <code>crates/core</code> or <code>crates/wasm</code>:</p>
 <ol>
-<li>Run <code>./scripts/build-wasm.sh release</code>. The script writes the new bundle
-   to <code>src_docs/md/pkg/</code>.</li>
+<li>
+<p>Run <code>./scripts/build-wasm.sh release</code>. The script writes the new bundle
+   to <code>src_docs/md/pkg/</code>.</p>
+</li>
 <li>
 <p>Run the smoke test against it:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>crates/wasm/pkg
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cp<span class="w"> </span>src_docs/md/pkg/*<span class="w"> </span>crates/wasm/pkg/
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>node<span class="w"> </span>crates/wasm/test.mjs
 </code></pre></div>
 <p>The test prints <code>All tests passed!</code> at the end. Delete
-<code>crates/wasm/pkg/</code> afterwards.</p>
-</li>
-<li>
-<p>Rebuild the site with <code>./build.sh docs</code>.</p>
-</li>
+   <code>crates/wasm/pkg/</code> afterwards.</p>
+<ol>
+<li>Rebuild the site with <code>./build.sh docs</code>.</li>
 </ol>
 <h2 id="code-guidelines">Code guidelines<a aria-label="Permanent link" class="headerlink" href="#code-guidelines" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1327,11 +1331,11 @@ tagged source, builds the CLI binaries, the macOS installer and the
 WebAssembly archive, and attaches them to the GitHub release.</p>
 <div class="admonition warning">
 <p class="admonition-title">Interrupted releases</p>
+</div>
 <p>Registry uploads cannot be undone. If publication stops after the tag
 was created, check crates.io and PyPI before retrying, and resume only the
 uploads that are missing. Do not rerun the whole script: it derives the
 next version from the existing tags.</p>
-</div>
 
 
 
