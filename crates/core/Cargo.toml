@@ -8,9 +8,9 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/vexyart/vexy-json"
 homepage = "https://github.com/vexyart/vexy-json"
 readme = "../../README.md"
-keywords = [ "json", "parser", "forgiving", "relaxed", "lenient" ]
-categories = [ "parsing", "data-structures" ]
-publish = [ "crates-io" ]
+keywords = ["json", "parser", "forgiving", "relaxed", "lenient"]
+categories = ["parsing", "data-structures"]
+publish = ["crates-io"]
 
 
 [lib]
@@ -29,27 +29,27 @@ chrono = "0.4"
 
 [dependencies.tokio]
 version = "1.0"
-features = [ "io-util" ]
+features = ["io-util"]
 optional = true
 
 
 [dependencies.serde]
 version = "1.0"
-features = [ "derive" ]
+features = ["derive"]
 optional = true
 
 
 [features]
-default = [ ]
-serde = [ "dep:serde" ]
-wasm = [ ]
-simd = [ ]
-async = [ "tokio" ]
+default = []
+serde = ["dep:serde"]
+wasm = []
+simd = []
+async = ["tokio"]
 
 
 [dev-dependencies.criterion]
 version = "0.6"
-features = [ "html_reports" ]
+features = ["html_reports"]
 
 
 [[bench]]

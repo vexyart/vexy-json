@@ -34,12 +34,18 @@ def inspect(dist: Path, expected: str) -> tuple[Path, Path]:
         )
     wheel, sdist = wheels[0], sdists[0]
     with zipfile.ZipFile(wheel) as archive:
-        names = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
+        names = [
+            name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
+        ]
         if len(names) != 1:
             raise ArtifactError(f"{wheel}: expected one wheel METADATA file")
         wheel_version = metadata_version(archive.read(names[0]), wheel)
     with tarfile.open(sdist, "r:gz") as archive:
-        members = [member for member in archive.getmembers() if member.name.endswith("/PKG-INFO")]
+        members = [
+            member
+            for member in archive.getmembers()
+            if member.name.endswith("/PKG-INFO")
+        ]
         if len(members) != 1:
             raise ArtifactError(f"{sdist}: expected one sdist PKG-INFO file")
         stream = archive.extractfile(members[0])
@@ -57,7 +63,10 @@ def inspect(dist: Path, expected: str) -> tuple[Path, Path]:
 def main(argv: list[str]) -> int:
     """Run artifact inspection and print the two admitted paths."""
     if len(argv) != 3:
-        print("usage: check-python-artifacts.py DIST_DIR EXPECTED_VERSION", file=sys.stderr)
+        print(
+            "usage: check-python-artifacts.py DIST_DIR EXPECTED_VERSION",
+            file=sys.stderr,
+        )
         return 2
     try:
         wheel, sdist = inspect(Path(argv[1]).resolve(), argv[2])

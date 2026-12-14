@@ -24,38 +24,38 @@ Prerequisite: the `vexy-json` binary is installed (see
 
 1. Parse the file:
 
-    ```bash
-    vexy-json settings.conf
-    ```
+   ```bash
+   vexy-json settings.conf
+   ```
 
-    The result is pretty-printed JSON on standard output:
+   The result is pretty-printed JSON on standard output:
 
-    ```json
-    {
-      "name": "cache",
-      "ports": [
-        8080,
-        8081
-      ],
-      "enabled": true
-    }
-    ```
+   ```json
+   {
+     "name": "cache",
+     "ports": [
+       8080,
+       8081
+     ],
+     "enabled": true
+   }
+   ```
 
-2. Get the same value on one line with `--compact`:
+1. Get the same value on one line with `--compact`:
 
-    ```bash
-    vexy-json --compact settings.conf
-    ```
+   ```bash
+   vexy-json --compact settings.conf
+   ```
 
-3. Read from standard input instead of a file by leaving out the file name:
+1. Read from standard input instead of a file by leaving out the file name:
 
-    ```bash
-    printf "{a: 1, b: [2, 3,],}" | vexy-json -c
-    ```
+   ```bash
+   printf "{a: 1, b: [2, 3,],}" | vexy-json -c
+   ```
 
-    ```json
-    {"a":1,"b":[2,3]}
-    ```
+   ```json
+   {"a":1,"b":[2,3]}
+   ```
 
 Object keys are stored in a hash map, so the order of keys in the output can
 differ from the order in the input.

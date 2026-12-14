@@ -10,27 +10,27 @@ Prerequisites: a Rust toolchain and a C compiler.
 
 1. Build the library in release mode:
 
-    ```bash
-    cargo build --release -p vexy-json-c-api
-    ```
+   ```bash
+   cargo build --release -p vexy-json-c-api
+   ```
 
-2. Compile your program against the header and link the static library. On
+1. Compile your program against the header and link the static library. On
    macOS:
 
-    ```bash
-    cc -I crates/c-api/include example.c \
-      target/release/libvexy_json_c_api.a \
-      -framework CoreFoundation -o example
-    ```
+   ```bash
+   cc -I crates/c-api/include example.c \
+     target/release/libvexy_json_c_api.a \
+     -framework CoreFoundation -o example
+   ```
 
-    Other platforms need other system libraries. This command prints the
-    list for your platform:
+   Other platforms need other system libraries. This command prints the
+   list for your platform:
 
-    ```bash
-    cargo rustc -p vexy-json-c-api --lib --crate-type staticlib -- --print native-static-libs
-    ```
+   ```bash
+   cargo rustc -p vexy-json-c-api --lib --crate-type staticlib -- --print native-static-libs
+   ```
 
-3. Run `./example`.
+1. Run `./example`.
 
 ## A complete example
 
@@ -61,18 +61,18 @@ int main(void) {
 
 ## Functions
 
-| Function | Purpose |
-| --- | --- |
-| `const char* vexy_json_version(void)` | Library version; do not free |
-| `VexyJsonParserOptions vexy_json_default_options(void)` | Options with every extension on |
-| `VexyJsonParseResult vexy_json_parse(const char* input)` | Parse with default options |
+| Function                                                                                                    | Purpose                                           |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `const char* vexy_json_version(void)`                                                                       | Library version; do not free                      |
+| `VexyJsonParserOptions vexy_json_default_options(void)`                                                     | Options with every extension on                   |
+| `VexyJsonParseResult vexy_json_parse(const char* input)`                                                    | Parse with default options                        |
 | `VexyJsonParseResult vexy_json_parse_with_options(const char* input, const VexyJsonParserOptions* options)` | Parse with options; `NULL` options means defaults |
-| `VexyJsonDetailedResult vexy_json_parse_detailed(const char* input, const VexyJsonParserOptions* options)` | Same parse, in the detailed result type |
-| `VexyJsonParser vexy_json_parser_new(const VexyJsonParserOptions* options)` | Create a reusable parser handle |
-| `VexyJsonParseResult vexy_json_parser_parse(VexyJsonParser parser, const char* input)` | Parse with a handle's options |
-| `void vexy_json_parser_free(VexyJsonParser parser)` | Free a handle |
-| `void vexy_json_free_result(VexyJsonParseResult result)` | Free both strings of a result |
-| `void vexy_json_free_detailed_result(VexyJsonDetailedResult result)` | Free a detailed result |
+| `VexyJsonDetailedResult vexy_json_parse_detailed(const char* input, const VexyJsonParserOptions* options)`  | Same parse, in the detailed result type           |
+| `VexyJsonParser vexy_json_parser_new(const VexyJsonParserOptions* options)`                                 | Create a reusable parser handle                   |
+| `VexyJsonParseResult vexy_json_parser_parse(VexyJsonParser parser, const char* input)`                      | Parse with a handle's options                     |
+| `void vexy_json_parser_free(VexyJsonParser parser)`                                                         | Free a handle                                     |
+| `void vexy_json_free_result(VexyJsonParseResult result)`                                                    | Free both strings of a result                     |
+| `void vexy_json_free_detailed_result(VexyJsonDetailedResult result)`                                        | Free a detailed result                            |
 
 `VexyJsonParserOptions` has the fields listed in [Parser options](options.md).
 `max_depth` and `max_repairs` are `uint32_t`; the other fields are `bool`.

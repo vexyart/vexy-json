@@ -9,9 +9,9 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/vexyart/vexy-json"
 homepage = "https://github.com/vexyart/vexy-json"
 readme = "../../README.md"
-keywords = [ "json", "parser", "cli", "forgiving", "formatting" ]
-categories = [ "command-line-utilities", "parsing" ]
-publish = [ "crates-io" ]
+keywords = ["json", "parser", "cli", "forgiving", "formatting"]
+categories = ["command-line-utilities", "parsing"]
+publish = ["crates-io"]
 
 
 [[bin]]
@@ -35,21 +35,21 @@ version = "=1.5.14"
 
 [dependencies.clap]
 version = "4.0"
-features = [ "derive" ]
+features = ["derive"]
 
 
 [dependencies.tokio]
 version = "1.0"
-features = [ "full" ]
+features = ["full"]
 
 
 [dependencies.serde]
 version = "1.0"
-features = [ "derive" ]
+features = ["derive"]
 
 
 [features]
-cli = [ ]
+cli = []
 
 
 [dev-dependencies]

@@ -6,16 +6,16 @@ edition = "2021"
 description = "WebAssembly bindings for vexy_json - a forgiving JSON parser"
 repository = "https://github.com/vexyart/vexy-json"
 license = "MIT OR Apache-2.0"
-authors = [ "Adam Twardoch <adam+github@twardoch.com>" ]
+authors = ["Adam Twardoch <adam+github@twardoch.com>"]
 homepage = "https://github.com/vexyart/vexy-json"
 readme = "../../README.md"
-keywords = [ "json", "wasm", "parser", "forgiving" ]
-categories = [ "wasm", "parsing" ]
-publish = [ "crates-io" ]
+keywords = ["json", "wasm", "parser", "forgiving"]
+categories = ["wasm", "parsing"]
+publish = ["crates-io"]
 
 
 [lib]
-crate-type = [ "cdylib" ]
+crate-type = ["cdylib"]
 path = "src/lib.rs"
 
 
@@ -26,14 +26,14 @@ serde_json = "1.0"
 
 [dependencies.serde]
 version = "1.0"
-features = [ "derive" ]
+features = ["derive"]
 
 
 [dependencies.vexy-json-core]
 path = "../core"
 version = "=1.5.14"
-features = [ "serde" ]
+features = ["serde"]
 
 
 [features]
-wasm = [ ]
+wasm = []

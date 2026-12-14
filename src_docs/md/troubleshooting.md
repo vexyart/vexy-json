@@ -18,16 +18,16 @@ This message, for the input `{a: 1`, means the parser reached the end of the
 input (`Eof`) at byte 5 while it still expected a comma, a closing brace or a
 newline. Common messages:
 
-| Message | Usual cause |
-| --- | --- |
-| `Expected , or } or newline but found Eof` | The input ends inside an object |
-| `Expected , or ] or newline but found …` | A missing comma or a wrong closing bracket in an array |
-| `Expected string key but found UnquotedString` | An unquoted key while `allow_unquoted_keys` is off |
-| `Expected : but found RightBrace` | An unquoted value with spaces, such as `{a: two words}` |
-| `Unexpected character 'a'` | A bare word while the lexer is in strict mode (see below) |
-| `Trailing comma at position N` | A trailing comma while `allow_trailing_commas` is off |
-| `Expected end of input but found …` | Two top-level values, such as `{"a":1}{"b":2}` |
-| `Depth limit exceeded at position N` | Nesting deeper than `max_depth` |
+| Message                                        | Usual cause                                               |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| `Expected , or } or newline but found Eof`     | The input ends inside an object                           |
+| `Expected , or ] or newline but found …`       | A missing comma or a wrong closing bracket in an array    |
+| `Expected string key but found UnquotedString` | An unquoted key while `allow_unquoted_keys` is off        |
+| `Expected : but found RightBrace`              | An unquoted value with spaces, such as `{a: two words}`   |
+| `Unexpected character 'a'`                     | A bare word while the lexer is in strict mode (see below) |
+| `Trailing comma at position N`                 | A trailing comma while `allow_trailing_commas` is off     |
+| `Expected end of input but found …`            | Two top-level values, such as `{"a":1}{"b":2}`            |
+| `Depth limit exceeded at position N`           | Nesting deeper than `max_depth`                           |
 
 To see the line and column in the CLI, add `--verbose-errors`. For a file it
 also prints the lines around the error with a `^` under the column.

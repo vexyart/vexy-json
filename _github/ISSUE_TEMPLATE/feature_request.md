@@ -24,6 +24,7 @@ Please describe your specific use case for this feature. This helps us understan
 If applicable, provide examples of what the input and expected output would look like:
 
 **Input:**
+
 ```json
 {
   "example": "input"
@@ -31,6 +32,7 @@ If applicable, provide examples of what the input and expected output would look
 ```
 
 **Expected Output:**
+
 ```json
 {
   "example": "output"
@@ -39,6 +41,7 @@ If applicable, provide examples of what the input and expected output would look
 
 **Priority**
 How important is this feature to you?
+
 - [ ] Critical - blocks my workflow
 - [ ] High - would significantly improve my workflow
 - [ ] Medium - nice to have improvement
@@ -52,10 +55,12 @@ Add any other context, screenshots, or examples about the feature request here.
 
 **Compatibility**
 Should this feature be:
+
 - [ ] Enabled by default
 - [ ] Disabled by default (opt-in)
 - [ ] Configurable with parser options
 - [ ] Separate feature flag
 
----
+______________________________________________________________________
+
 *This issue was created using the vexy_json issue template. Please fill out all relevant sections to help us prioritize and implement your feature request.*

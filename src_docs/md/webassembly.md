@@ -13,12 +13,12 @@ The module is not on npm. Get it from a GitHub release
 
 A build produces these files:
 
-| File | Content |
-| --- | --- |
-| `vexy_json_wasm.js` | ES module with the JavaScript glue code and the exported functions |
-| `vexy_json_wasm_bg.wasm` | The compiled parser |
-| `vexy_json_wasm.d.ts`, `vexy_json_wasm_bg.wasm.d.ts` | TypeScript declarations |
-| `package.json` | Package metadata (`vexy-json-wasm`) |
+| File                                                 | Content                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| `vexy_json_wasm.js`                                  | ES module with the JavaScript glue code and the exported functions |
+| `vexy_json_wasm_bg.wasm`                             | The compiled parser                                                |
+| `vexy_json_wasm.d.ts`, `vexy_json_wasm_bg.wasm.d.ts` | TypeScript declarations                                            |
+| `package.json`                                       | Package metadata (`vexy-json-wasm`)                                |
 
 ## Loading the module
 
@@ -58,18 +58,18 @@ All parse functions return a **JSON string**, not a JavaScript object. Pass the
 result to `JSON.parse` to get an object. On a parse error they throw a string
 such as `Parse error: Expected string key but found UnquotedString at position 2`.
 
-| Function | Returns | Notes |
-| --- | --- | --- |
-| `parse_json(input)` | `string` | Parses with the default options; compact JSON |
-| `parse_json_with_options(input, allow_comments, allow_trailing_commas, allow_unquoted_keys, allow_single_quotes, implicit_top_level, newline_as_comma, enable_repair, max_depth)` | `string` | `max_depth` may be `undefined` (128) |
-| `validate_json(input)` | `boolean` | `true` if `parse_json` would succeed |
-| `stringify_value(input, indent)` | `string` | Parses, then prints compact JSON, or indented JSON when `indent` is given |
-| `get_parser_options()` | `string` | JSON object describing each option, its default and description |
-| `get_version_info()` | `string` | JSON object with `name`, `version`, `description`, `repository` |
-| `parse_js(input)` | `string` | Older name for `parse_json` |
-| `parse_with_options_js(input, …six booleans…)` | `string` | Older form; repair on, default depth |
-| `is_valid(input)` | `boolean` | Older name for `validate_json` |
-| `format(input)` | `string` | Same as `stringify_value(input, 2)` |
+| Function                                                                                                                                                                          | Returns   | Notes                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------- |
+| `parse_json(input)`                                                                                                                                                               | `string`  | Parses with the default options; compact JSON                             |
+| `parse_json_with_options(input, allow_comments, allow_trailing_commas, allow_unquoted_keys, allow_single_quotes, implicit_top_level, newline_as_comma, enable_repair, max_depth)` | `string`  | `max_depth` may be `undefined` (128)                                      |
+| `validate_json(input)`                                                                                                                                                            | `boolean` | `true` if `parse_json` would succeed                                      |
+| `stringify_value(input, indent)`                                                                                                                                                  | `string`  | Parses, then prints compact JSON, or indented JSON when `indent` is given |
+| `get_parser_options()`                                                                                                                                                            | `string`  | JSON object describing each option, its default and description           |
+| `get_version_info()`                                                                                                                                                              | `string`  | JSON object with `name`, `version`, `description`, `repository`           |
+| `parse_js(input)`                                                                                                                                                                 | `string`  | Older name for `parse_json`                                               |
+| `parse_with_options_js(input, …six booleans…)`                                                                                                                                    | `string`  | Older form; repair on, default depth                                      |
+| `is_valid(input)`                                                                                                                                                                 | `boolean` | Older name for `validate_json`                                            |
+| `format(input)`                                                                                                                                                                   | `string`  | Same as `stringify_value(input, 2)`                                       |
 
 `stringify_value` always indents with two spaces; the value of `indent` only
 switches indentation on.

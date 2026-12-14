@@ -1,23 +1,22 @@
 Read @llms.txt which contains the snapshot of the entire codebase.
 
-Analyze the entire #codebase 
+Analyze the entire #codebase
 
 Update REFACTOR.md so that it becomes a very detailed plan of refactoring the code, under the following principles:
 
-
 1. **Production-grade Quality** – Aim for clean, idiomatic, _boring_ Rust. No clever macros where straightforward code is clearer.
-2. **Parity With Reference Implementation** – Behaviour must remain 100 % compatible with the original JavaScript `the reference implementation` test-suite unless a conscious deviation is documented.
-3. **Incremental, Review-friendly Commits** – Small, atomic commits that each compile and keep the test-suite green.
-4. **Minimal Public-API Breakage** – The current crate is already used in downstream code and WASM builds; any unavoidable breaking change must be sign-posted in the CHANGELOG and guarded by a semver bump.
-5. **Performance Awareness** – Never regress the existing Criterion benchmarks by more than 3 % unless the change gives a functional or maintainability win that clearly outweighs the cost.
-6. **Great DX** – Improve docs, examples and error messages as you touch code; run `./build.sh` locally before pushing.
-7. **Security & Safety First** – Eliminate `unsafe` (currently none), check for `TODO: unwrap` / `expect`, replace with fallible code paths.
+1. **Parity With Reference Implementation** – Behaviour must remain 100 % compatible with the original JavaScript `the reference implementation` test-suite unless a conscious deviation is documented.
+1. **Incremental, Review-friendly Commits** – Small, atomic commits that each compile and keep the test-suite green.
+1. **Minimal Public-API Breakage** – The current crate is already used in downstream code and WASM builds; any unavoidable breaking change must be sign-posted in the CHANGELOG and guarded by a semver bump.
+1. **Performance Awareness** – Never regress the existing Criterion benchmarks by more than 3 % unless the change gives a functional or maintainability win that clearly outweighs the cost.
+1. **Great DX** – Improve docs, examples and error messages as you touch code; run `./build.sh` locally before pushing.
+1. **Security & Safety First** – Eliminate `unsafe` (currently none), check for `TODO: unwrap` / `expect`, replace with fallible code paths.
 
 The refactor will be delivered as a _series of pull-requests_ structured around themes so that reviewers can digest them easily.
 
 Below is a **detailed, step-by-step playbook** you – the engineer – should follow. Feel free to adjust the ordering if downstream work uncovers hidden coupling, but _always_ keep commits small and the repo green.
 
----
+______________________________________________________________________
 
 ## 1. On-boarding (½ day)
 
@@ -30,24 +29,27 @@ Below is a **detailed, step-by-step playbook** you – the engineer – should f
 
 Goal: make the crate’s public surface and internal structure obvious at a glance.
 
-1.1 **Move binaries into `src/bin/`**  
- Currently we have `main.rs` and `bin/harness.rs`; place both under `src/bin/` and use descriptive names (`cli.rs`, `harness.rs`). Adjust Cargo manifest `[bin]` sections accordingly.
+1.1 **Move binaries into `src/bin/`**\
+Currently we have `main.rs` and `bin/harness.rs`; place both under `src/bin/` and use descriptive names (`cli.rs`, `harness.rs`). Adjust Cargo manifest `[bin]` sections accordingly.
 
-1.2 **Introduce `src/ast/`**  
- Create a dedicated module for the concrete syntax tree (tokens) and abstract syntax tree (Value) to localise parsing artefacts. File split suggestion:
+1.2 **Introduce `src/ast/`**\
+Create a dedicated module for the concrete syntax tree (tokens) and abstract syntax tree (Value) to localise parsing artefacts. File split suggestion:
 
 - `src/ast/mod.rs` – re-exports
+
 - `src/ast/token.rs` – existing `Token` enum + helper impls
+
 - `src/ast/value.rs` – existing `Value`, `Number`, conversions, feature-gated `serde`
 
-  1.3 **Isolate Error Handling**  
-   Move `error.rs` into `src/error/mod.rs`; create sub-modules:
+  1.3 **Isolate Error Handling**\
+  Move `error.rs` into `src/error/mod.rs`; create sub-modules:
 
 - `kind.rs` – the `Error` enum
+
 - `position.rs` – a lightweight `Span { start: usize, end: usize }`
 
-  1.4 **Public API Barrel File**  
-   `lib.rs` should become a concise _index_ that re-exports public types; the heavy doc-comment with README inclusion can move to `docs/api.md`.
+  1.4 **Public API Barrel File**\
+  `lib.rs` should become a concise _index_ that re-exports public types; the heavy doc-comment with README inclusion can move to `docs/api.md`.
 
 Deliverables: new folder structure, imports updated, tests & benchmarks still pass.
 
@@ -103,17 +105,17 @@ The current lexer contains duplicated state machines and ad-hoc look-ahead logic
 - Bump version to `0.2.0` following semver since internal layout changed.
 - Update `CHANGELOG.md` with highlights: _module re-org_, _logos lexer_, _better error messages_.
 
----
+______________________________________________________________________
 
 ### 9.1. Deliverable Checklist per PR
 
 1. `./build.sh` green locally.
-2. All tests & benches pass on CI.
-3. Coverage ≥ 90 % for touched code (grcov).
-4. Added / updated docs where public API changed.
-5. CHANGELOG entry under _Unreleased_.
+1. All tests & benches pass on CI.
+1. Coverage ≥ 90 % for touched code (grcov).
+1. Added / updated docs where public API changed.
+1. CHANGELOG entry under _Unreleased_.
 
----
+______________________________________________________________________
 
 ## 10. Nice-to-have Stretch Goals (do **not** block v0.2.0)
 
@@ -121,7 +123,7 @@ The current lexer contains duplicated state machines and ad-hoc look-ahead logic
 - Explore `simd-utf8` for lexing speed-ups.
 - Accept `Cow<str>` input to allow zero-copy parse in some contexts.
 
----
+______________________________________________________________________
 
 ### 10.1. Final Notes
 

@@ -7,7 +7,7 @@ nav_order: 1
 
 This document is the canonical, **action-oriented**, **self-contained**, and **phased** roadmap for the vexy_json refactor sprint. It integrates the detailed refactor playbook and quality principles from [`REFACTOR_PROMPT.md`](REFACTOR_PROMPT.md) and the minimalization/dead code removal guidance from [`LEAN.md`](LEAN.md). It is written for a technically strong engineer new to this repository.
 
----
+______________________________________________________________________
 
 ## 1. Executive Summary
 
@@ -21,7 +21,7 @@ The vexy_json codebase is a monolithic Rust crate implementing a forgiving JSON 
 
 Upon completion, vexy_json will be a lean, maintainable, and extensible parser suite, with robust testing, clear architecture, and a minimal core suitable for embedding or distribution.
 
----
+______________________________________________________________________
 
 ## 2. Guiding Principles
 
@@ -62,7 +62,7 @@ Upon completion, vexy_json will be a lean, maintainable, and extensible parser s
 - Eliminate all `unsafe` code.
 - Remove all `unwrap`/`expect` unless justified and documented.
 
----
+______________________________________________________________________
 
 ## 3. Architectural Re-design
 
@@ -89,8 +89,7 @@ The minimal, embeddable crate consists of only:
 
 All other files are optional, feature-gated, or excluded from minimal builds.
 
----
-
+______________________________________________________________________
 
 ## 4. Refactor Playbook (Phased Steps)
 
@@ -100,7 +99,6 @@ All other files are optional, feature-gated, or excluded from minimal builds.
 - Review `docs/internal/CLAUDE.md`, `IMPLEMENTATION_SUMMARY.md`, `PLAN.md`.
 - Run and record baseline benchmarks.
 - Create `refactor/phase-1-module-layout` branch.
-
 
 ### 4.2. Phase 4: Lexer Simplification
 
@@ -145,21 +143,21 @@ All other files are optional, feature-gated, or excluded from minimal builds.
 - Bump version to `0.2.0` (semver).
 - Update `CHANGELOG.md` with highlights.
 
----
+______________________________________________________________________
 
 ## 5. Technical Debt Catalogue & Fix Plan
 
-| ID  | File / Module         | Issue / Impact / Fix (summary)      | Effort |
-|-----|----------------------|-------------------------------------|--------|
-| P0  | `src/parser.rs`      | Monolithic, complex logic. Rewrite as Pratt/recursive descent parser. | L      |
-| P0  | `src/main.rs:95`     | Custom JSON formatter. Use `serde_json`. | S      |
-| P1  | `src/parser.rs:313`  | Parser calculates token positions. Lexer should emit spans. | M      |
-| P1  | `src/main.rs:45`     | CLI pre-processes input. Move logic to lexer. | S      |
-| P1  | everywhere           | Inconsistent error handling. Eliminate `Error::Custom`. | M      |
-| P2  | `tests/`             | Lack of property-based testing. Add `proptest`. | M      |
-| P2  | `src/lib.rs`         | Tests inside lib. Move to `tests/`. | S      |
+| ID  | File / Module       | Issue / Impact / Fix (summary)                                        | Effort |
+| --- | ------------------- | --------------------------------------------------------------------- | ------ |
+| P0  | `src/parser.rs`     | Monolithic, complex logic. Rewrite as Pratt/recursive descent parser. | L      |
+| P0  | `src/main.rs:95`    | Custom JSON formatter. Use `serde_json`.                              | S      |
+| P1  | `src/parser.rs:313` | Parser calculates token positions. Lexer should emit spans.           | M      |
+| P1  | `src/main.rs:45`    | CLI pre-processes input. Move logic to lexer.                         | S      |
+| P1  | everywhere          | Inconsistent error handling. Eliminate `Error::Custom`.               | M      |
+| P2  | `tests/`            | Lack of property-based testing. Add `proptest`.                       | M      |
+| P2  | `src/lib.rs`        | Tests inside lib. Move to `tests/`.                                   | S      |
 
----
+______________________________________________________________________
 
 ## 6. Testing & Quality Gates
 
@@ -169,12 +167,12 @@ All other files are optional, feature-gated, or excluded from minimal builds.
 - **CI Workflow:** Format, lint, test, coverage, bench, build artifacts.
 - **Deliverable Checklist per PR:**
   1. `./build.sh` green locally.
-  2. All tests & benches pass on CI.
-  3. Coverage ≥90% for touched code.
-  4. Docs updated for public API changes.
-  5. CHANGELOG entry under _Unreleased_.
+  1. All tests & benches pass on CI.
+  1. Coverage ≥90% for touched code.
+  1. Docs updated for public API changes.
+  1. CHANGELOG entry under _Unreleased_.
 
----
+______________________________________________________________________
 
 ## 7. Migration Strategy
 
@@ -185,16 +183,16 @@ All other files are optional, feature-gated, or excluded from minimal builds.
 - Run CI on both old and new implementations until cut-over.
 - Tag before each major step for rollback.
 
----
+______________________________________________________________________
 
 ## 8. Performance Targets
 
-- **Parsing Throughput:** 10MB in <100ms (release build).
+- **Parsing Throughput:** 10MB in \<100ms (release build).
 - **Performance Parity:** Within 3% of old parser, within 10% of `serde_json`.
-- **WASM:** 1MB in <50ms in browser.
+- **WASM:** 1MB in \<50ms in browser.
 - Use `cargo-flamegraph` and `pprof` for profiling.
 
----
+______________________________________________________________________
 
 ## 9. Documentation & DX
 
@@ -203,42 +201,42 @@ All other files are optional, feature-gated, or excluded from minimal builds.
 - Updated README with badges.
 - CONTRIBUTING.md with workflow, style, PR checklist.
 
----
+______________________________________________________________________
 
 ## 10. Timeline & Milestones
 
-| Week  | Deliverable                                 | Success Metric                                 |
-|-------|---------------------------------------------|------------------------------------------------|
-| 1-2   | Workspace setup & `vexy_json-core` created      | CI green, core builds, dead code removed.      |
-| 3-4   | Lexer refactored, emits spans               | Token struct has span, parser updated.         |
-| 5-8   | New parser implemented                      | Property tests pass.                           |
-| 9-10  | CLI/WASM migrated to new parser             | All integration tests pass.                    |
-| 11    | Old parser removed, final cleanup           | No breaking changes in public API.             |
-| 12    | Docs updated, refactor branch merged        | Branch merged to main.                         |
+| Week | Deliverable                                | Success Metric                            |
+| ---- | ------------------------------------------ | ----------------------------------------- |
+| 1-2  | Workspace setup & `vexy_json-core` created | CI green, core builds, dead code removed. |
+| 3-4  | Lexer refactored, emits spans              | Token struct has span, parser updated.    |
+| 5-8  | New parser implemented                     | Property tests pass.                      |
+| 9-10 | CLI/WASM migrated to new parser            | All integration tests pass.               |
+| 11   | Old parser removed, final cleanup          | No breaking changes in public API.        |
+| 12   | Docs updated, refactor branch merged       | Branch merged to main.                    |
 
----
+______________________________________________________________________
 
 ## 11. Acceptance Criteria
 
 - All CLI flags and behaviors preserved.
 - Public Rust API is identical or a superset, verified with `cargo-public-api diff`.
 - WASM bundle size ≤300KB gzipped.
-- CI pipeline completes in <12 minutes.
+- CI pipeline completes in \<12 minutes.
 - Test coverage for core ≥95%.
 - No performance regressions on benchmarks.
 - Only minimal, essential files in core crate.
 
----
+______________________________________________________________________
 
 ## 12. Open Questions & Assumptions
 
-| Question                                                          | Owner       | Due Date   |
-|-------------------------------------------------------------------|-------------|------------|
-| What is the Minimum Supported Rust Version (MSRV) for this project?| @engineer-1 | Week 1     |
-| Are there any clients depending on the exact error messages?       | @product    | Week 1     |
-| What is the long-term support plan for JSON-C style comments (`#`)?| @product    | Week 2     |
+| Question                                                            | Owner       | Due Date |
+| ------------------------------------------------------------------- | ----------- | -------- |
+| What is the Minimum Supported Rust Version (MSRV) for this project? | @engineer-1 | Week 1   |
+| Are there any clients depending on the exact error messages?        | @product    | Week 1   |
+| What is the long-term support plan for JSON-C style comments (`#`)? | @product    | Week 2   |
 
----
+______________________________________________________________________
 
 ## 13. Final Notes
 

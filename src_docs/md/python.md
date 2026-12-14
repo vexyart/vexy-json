@@ -16,15 +16,15 @@ assert value == {"name": "Vexy", "enabled": True}
 `vexy_json.parse(text)` and its alias `vexy_json.loads(text)` take a `str`
 and return Python objects:
 
-| JSON | Python |
-| --- | --- |
-| object | `dict` |
-| array | `list` |
-| string | `str` |
-| integer that fits in 64 bits | `int` |
-| other number | `float` |
-| `true`, `false` | `True`, `False` |
-| `null` | `None` |
+| JSON                         | Python          |
+| ---------------------------- | --------------- |
+| object                       | `dict`          |
+| array                        | `list`          |
+| string                       | `str`           |
+| integer that fits in 64 bits | `int`           |
+| other number                 | `float`         |
+| `true`, `false`              | `True`, `False` |
+| `null`                       | `None`          |
 
 Input that cannot be parsed raises `ValueError` with the parser's message:
 
@@ -95,10 +95,10 @@ Supported input types are `dict` with `str` keys, `list`, `str`, `int`,
 `float`, `bool` and `None`. Other types, including tuples, raise `TypeError`.
 
 !!! warning "Escaping in compact output"
-    Without `indent`, `dumps` does not escape string contents. A string that
-    contains `"` or a newline produces invalid JSON. With `indent`, strings are
-    escaped. Use the standard library's `json.dumps` when your data may contain
-    such characters.
+Without `indent`, `dumps` does not escape string contents. A string that
+contains `"` or a newline produces invalid JSON. With `indent`, strings are
+escaped. Use the standard library's `json.dumps` when your data may contain
+such characters.
 
 ## Streaming
 
@@ -130,11 +130,11 @@ line.
 These functions import NumPy or pandas when called. If the library is missing,
 they raise `ValueError` with an installation hint.
 
-| Function | Input | Result |
-| --- | --- | --- |
-| `loads_numpy(text, dtype=None)` | a JSON array | `numpy.ndarray` |
-| `loads_numpy_zerocopy(text, dtype=None)` | a JSON array | `numpy.ndarray` |
-| `loads_dataframe(text)` | a JSON array of objects | `pandas.DataFrame` |
+| Function                                 | Input                   | Result             |
+| ---------------------------------------- | ----------------------- | ------------------ |
+| `loads_numpy(text, dtype=None)`          | a JSON array            | `numpy.ndarray`    |
+| `loads_numpy_zerocopy(text, dtype=None)` | a JSON array            | `numpy.ndarray`    |
+| `loads_dataframe(text)`                  | a JSON array of objects | `pandas.DataFrame` |
 
 ```python
 arr = vexy_json.loads_numpy("[1, 2, 3]")
@@ -152,12 +152,12 @@ Input that is not an array raises
 
 ## Module attributes
 
-| Name | Content |
-| --- | --- |
-| `__version__` | Package version, for example `"1.5.13"` |
-| `__author__` | `"Adam Twardoch"` |
-| `__description__` | Short description of the bindings |
-| `__all__` | The public names listed on this page |
+| Name              | Content                                 |
+| ----------------- | --------------------------------------- |
+| `__version__`     | Package version, for example `"1.5.13"` |
+| `__author__`      | `"Adam Twardoch"`                       |
+| `__description__` | Short description of the bindings       |
+| `__all__`         | The public names listed on this page    |
 
 The package ships type stubs (`__init__.pyi`) and a `py.typed` marker, so type
 checkers see the function signatures.

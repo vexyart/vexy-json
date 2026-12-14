@@ -35,12 +35,12 @@ brew audit --strict vexy_json
 When releasing a new version:
 
 1. Update the `url` to point to the new release tag
-2. Update the SHA256 checksum:
+1. Update the SHA256 checksum:
    ```bash
    curl -sL https://github.com/vexyart/vexy-json/archive/refs/tags/vX.Y.Z.tar.gz | shasum -a 256
    ```
-3. Test the formula thoroughly
-4. Submit to Homebrew or update your tap
+1. Test the formula thoroughly
+1. Submit to Homebrew or update your tap
 
 ## Formula Details
 

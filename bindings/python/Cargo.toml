@@ -2,17 +2,17 @@
 name = "vexy_json-python"
 version = "1.5.10"
 edition = "2021"
-authors = [ "Adam Twardoch <adam+github@twardoch.com>" ]
+authors = ["Adam Twardoch <adam+github@twardoch.com>"]
 license = "MIT OR Apache-2.0"
 description = "Python bindings for vexy_json - a forgiving JSON parser"
 repository = "https://github.com/vexyart/vexy-json"
-keywords = [ "json", "parser", "forgiving", "repair", "python" ]
-categories = [ "encoding", "parser-implementations" ]
+keywords = ["json", "parser", "forgiving", "repair", "python"]
+categories = ["encoding", "parser-implementations"]
 
 
 [lib]
 name = "vexy_json"
-crate-type = [ "cdylib" ]
+crate-type = ["cdylib"]
 
 
 [dependencies]
@@ -27,7 +27,7 @@ version = "2.0.0"
 
 [dependencies.pyo3]
 version = "0.23"
-features = [ "extension-module" ]
+features = ["extension-module"]
 
 
 [build-dependencies]

@@ -20,13 +20,13 @@ We're thrilled to announce **vexy_json v2.0.0**, a groundbreaking release that t
 - **NDJSON Support**: Native support for newline-delimited JSON streams
 - **Error Recovery V2**: ML-based pattern recognition with actionable suggestions
 
----
+______________________________________________________________________
 
 # vexy_json v1.0.0 Release Notes
 
 **🚀 Stable Release - January 7, 2025**
 
-We're excited to announce the stable release of **vexy_json v1.0.0**, a production-ready forgiving JSON parser for Rust. This is a complete port of the JavaScript library [the reference implementation](https://github.com/the reference implementationjs/the reference implementation), bringing powerful and flexible JSON parsing capabilities to the Rust ecosystem.
+We're excited to announce the stable release of **vexy_json v1.0.0**, a production-ready forgiving JSON parser for Rust. This is a complete port of the JavaScript library \[the reference implementation\](https://github.com/the reference implementationjs/the reference implementation), bringing powerful and flexible JSON parsing capabilities to the Rust ecosystem.
 
 ## 🎉 What is vexy_json?
 
@@ -227,17 +227,18 @@ at your option.
 
 ## 🙏 Acknowledgments
 
-Special thanks to the [the reference implementation.js](https://github.com/the reference implementationjs/the reference implementation) project for the original implementation and design patterns that made this Rust port possible.
+Special thanks to the \[the reference implementation.js\](https://github.com/the reference implementationjs/the reference implementation) project for the original implementation and design patterns that made this Rust port possible.
 
----
+______________________________________________________________________
 
----
+______________________________________________________________________
 
 ## 🚀 Version 2.0.0 - Major Release
 
 ### 🎯 New Features
 
 #### Streaming Parser API
+
 Process large JSON files incrementally without loading them entirely into memory:
 
 ```rust
@@ -258,6 +259,7 @@ while let Some(event) = parser.next_event()? {
 ```
 
 #### Parallel Processing
+
 Automatically process large files using multiple CPU cores:
 
 ```rust
@@ -268,6 +270,7 @@ let results = parse_parallel(json_files);
 ```
 
 #### Plugin System
+
 Extend vexy_json with custom functionality:
 
 ```rust
@@ -287,6 +290,7 @@ let value = parse_with_plugins(input, options, &plugins)?;
 ```
 
 #### NDJSON Support
+
 Native support for newline-delimited JSON:
 
 ```rust
@@ -308,16 +312,19 @@ let values = parser.feed(ndjson_content)?;
 ### 🛠️ CLI Enhancements
 
 #### Watch Mode
+
 ```bash
 vexy_json --watch config.json --output formatted.json
 ```
 
 #### Batch Processing
+
 ```bash
 vexy_json --batch ./data/ --output-dir ./processed/ --parallel
 ```
 
 #### Advanced Formatting
+
 ```bash
 vexy_json input.json --pretty --sort-keys --indent 4
 ```
@@ -332,12 +339,12 @@ vexy_json input.json --pretty --sort-keys --indent 4
 
 ### 📊 Benchmarks
 
-| Operation | v1.0.0 | v2.0.0 | Improvement |
-|-----------|--------|--------|-------------|
-| 1MB JSON Parse | 8.5ms | 3.2ms | 2.7x faster |
-| 100MB JSON Stream | 850ms | 180ms | 4.7x faster |
-| Memory Usage (1MB) | 3.2MB | 1.1MB | 65% less |
-| Parallel 10x1MB | 85ms | 12ms | 7.1x faster |
+| Operation          | v1.0.0 | v2.0.0 | Improvement |
+| ------------------ | ------ | ------ | ----------- |
+| 1MB JSON Parse     | 8.5ms  | 3.2ms  | 2.7x faster |
+| 100MB JSON Stream  | 850ms  | 180ms  | 4.7x faster |
+| Memory Usage (1MB) | 3.2MB  | 1.1MB  | 65% less    |
+| Parallel 10x1MB    | 85ms   | 12ms   | 7.1x faster |
 
 ### 🐛 Bug Fixes
 
@@ -352,8 +359,8 @@ vexy_json input.json --pretty --sort-keys --indent 4
 While we've maintained backward compatibility for most APIs, some changes were necessary:
 
 1. **Error Types**: Error enum variants have been reorganized for better categorization
-2. **Feature Flags**: Some feature flags have been renamed for consistency
-3. **WASM API**: JavaScript API now uses camelCase consistently
+1. **Feature Flags**: Some feature flags have been renamed for consistency
+1. **WASM API**: JavaScript API now uses camelCase consistently
 
 ### 📦 Dependency Updates
 
@@ -371,13 +378,14 @@ While we've maintained backward compatibility for most APIs, some changes were n
 ### 🙏 Acknowledgments
 
 Special thanks to all contributors who made this release possible, especially:
+
 - The Rust community for invaluable feedback
 - the reference implementation.js maintainers for the original inspiration
 - Our beta testers who helped identify edge cases
 
----
+______________________________________________________________________
 
-**Ready to upgrade?** 
+**Ready to upgrade?**
 
 ```bash
 cargo add vexy_json@2.0.0

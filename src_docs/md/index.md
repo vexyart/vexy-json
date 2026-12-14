@@ -52,13 +52,13 @@ becomes a decimal integer.
 
 ## Ways to use it
 
-| Interface | Package | Entry point |
-| --- | --- | --- |
-| Rust library | `vexy-json` on crates.io | `vexy_json::parse` |
-| Command line | `vexy-json-cli` on crates.io | `vexy-json` binary |
-| Python | `vexy-json` on PyPI | `import vexy_json` |
-| Browser and Node.js | built with `wasm-pack` from `crates/wasm` | `parse_json` |
-| C and C++ | `vexy-json-c-api` (static and dynamic library) | `vexy_json_parse` |
+| Interface           | Package                                        | Entry point        |
+| ------------------- | ---------------------------------------------- | ------------------ |
+| Rust library        | `vexy-json` on crates.io                       | `vexy_json::parse` |
+| Command line        | `vexy-json-cli` on crates.io                   | `vexy-json` binary |
+| Python              | `vexy-json` on PyPI                            | `import vexy_json` |
+| Browser and Node.js | built with `wasm-pack` from `crates/wasm`      | `parse_json`       |
+| C and C++           | `vexy-json-c-api` (static and dynamic library) | `vexy_json_parse`  |
 
 Start with [Installation](installation.md) and the [Quickstart](quickstart.md).
 

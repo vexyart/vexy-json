@@ -11,6 +11,7 @@ Vexy JSON uses git tags as the single source of truth for version numbers. When 
 ### 1. Version Detection Script
 
 The `scripts/get-version.sh` script determines the current version by:
+
 - First checking for an exact git tag on the current commit
 - Falling back to the most recent tag with `-dev` suffix if not on a tagged commit
 - Using Cargo.toml version as a last resort
@@ -25,6 +26,7 @@ The `scripts/get-version.sh` script determines the current version by:
 ### 2. Version Update Script
 
 The `scripts/update-versions.sh` script updates all version references:
+
 - All Cargo.toml files
 - Python package configuration
 - JavaScript/WASM package.json files
@@ -38,11 +40,13 @@ The `scripts/update-versions.sh` script updates all version references:
 ### 3. Build-Time Version Injection
 
 Each Rust crate has a `build.rs` that:
+
 - Detects the version from git at compile time
 - Sets `VEXY_JSON_VERSION` environment variable
 - Falls back to `CARGO_PKG_VERSION` if git is unavailable
 
 This allows the CLI and libraries to display the correct version:
+
 ```rust
 // In code
 env!("VEXY_JSON_VERSION", env!("CARGO_PKG_VERSION"))
@@ -53,6 +57,7 @@ env!("VEXY_JSON_VERSION", env!("CARGO_PKG_VERSION"))
 The build and release scripts automatically update versions:
 
 #### During Development
+
 ```bash
 # Build script detects and uses git version
 ./build.sh
@@ -60,6 +65,7 @@ The build and release scripts automatically update versions:
 ```
 
 #### During Release
+
 ```bash
 # Tag a release
 git tag v2.0.7
@@ -72,6 +78,7 @@ git push origin v2.0.7
 ### 5. GitHub Actions Integration
 
 The release workflow automatically:
+
 - Detects version from git tag
 - Updates all version files before building
 - Ensures all artifacts have consistent versions
@@ -81,19 +88,23 @@ The release workflow automatically:
 Versions are dynamically updated in:
 
 ### Rust Crates
+
 - `/Cargo.toml` - Workspace version
 - `/crates/*/Cargo.toml` - Individual crate versions
 - Build-time injection via `build.rs`
 
 ### Python Bindings
+
 - `/bindings/python/pyproject.toml`
 - `/crates/python/src/lib.rs` - `__version__` attribute
 
 ### JavaScript/WASM
+
 - `/crates/wasm/pkg/package.json` - Updated after build
 - `/docs/pkg/package.json` - For web distribution
 
 ### Other Files
+
 - `/Formula/vexy_json.rb` - Homebrew formula (releases only)
 - CLI `--version` output
 - API version info methods
@@ -103,12 +114,14 @@ Versions are dynamically updated in:
 ### Creating a New Release
 
 1. **Tag the release:**
+
    ```bash
    git tag v2.0.7
    git push origin v2.0.7
    ```
 
-2. **GitHub Actions automatically:**
+1. **GitHub Actions automatically:**
+
    - Updates all version numbers to 2.0.7
    - Builds all artifacts with version 2.0.7
    - Creates release with properly versioned files
@@ -116,13 +129,16 @@ Versions are dynamically updated in:
 ### Local Development
 
 1. **After creating a tag locally:**
+
    ```bash
    git tag v2.0.8-beta
    ./build.sh
    ```
+
    All builds will use version 2.0.8-beta
 
-2. **Between releases:**
+1. **Between releases:**
+
    ```bash
    # Currently at 5 commits after v2.0.7
    ./scripts/get-version.sh
@@ -132,6 +148,7 @@ Versions are dynamically updated in:
 ### Manual Version Update
 
 If needed, you can manually update versions:
+
 ```bash
 # This reads from git and updates all files
 ./scripts/update-versions.sh
@@ -140,21 +157,23 @@ If needed, you can manually update versions:
 ## Benefits
 
 1. **Single Source of Truth**: Git tags define versions
-2. **Automatic Propagation**: No manual version updates needed
-3. **Consistent Versions**: All components share the same version
-4. **Development Versions**: Automatic `-dev` suffix between releases
-5. **CI/CD Integration**: Works seamlessly with GitHub Actions
+1. **Automatic Propagation**: No manual version updates needed
+1. **Consistent Versions**: All components share the same version
+1. **Development Versions**: Automatic `-dev` suffix between releases
+1. **CI/CD Integration**: Works seamlessly with GitHub Actions
 
 ## Troubleshooting
 
 ### Version Not Updating
 
 1. Check if you're on a tagged commit:
+
    ```bash
    git describe --tags
    ```
 
-2. Manually run version update:
+1. Manually run version update:
+
    ```bash
    ./scripts/update-versions.sh
    ```
@@ -162,25 +181,27 @@ If needed, you can manually update versions:
 ### Build Shows Wrong Version
 
 1. Clean build artifacts:
+
    ```bash
    cargo clean
    ```
 
-2. Ensure git repository is accessible during build
+1. Ensure git repository is accessible during build
 
 ### CI/CD Issues
 
 The GitHub Actions workflows handle version updates automatically. If issues occur:
+
 1. Check that scripts are executable
-2. Verify git tag format (should be `vX.Y.Z`)
-3. Ensure all secrets are configured
+1. Verify git tag format (should be `vX.Y.Z`)
+1. Ensure all secrets are configured
 
 ## Best Practices
 
 1. **Always tag releases** with semantic version format: `vMAJOR.MINOR.PATCH`
-2. **Don't manually edit** version numbers in files
-3. **Use release script** for consistent release process
-4. **Test locally** with `./scripts/get-version.sh` before pushing tags
+1. **Don't manually edit** version numbers in files
+1. **Use release script** for consistent release process
+1. **Test locally** with `./scripts/get-version.sh` before pushing tags
 
 ## Implementation Details
 

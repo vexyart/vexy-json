@@ -22,24 +22,24 @@ For each input, `vexy-json`:
 
 1. Reads the bytes and checks that they are valid UTF-8. Invalid UTF-8 is an
    error that names the byte where decoding stopped.
-2. Parses the text. It first tries a strict JSON parser (`serde_json`) and,
+1. Parses the text. It first tries a strict JSON parser (`serde_json`) and,
    if that fails, the forgiving Vexy JSON parser with the options from the
    command line.
-3. On success, formats the value and writes it to standard output or to the
+1. On success, formats the value and writes it to standard output or to the
    `--output` file.
-4. On failure, prints `Error:` and the message to standard error and exits
+1. On failure, prints `Error:` and the message to standard error and exits
    with status `1`. With `--repair`, it first tries to close truncated input
    (see [Repairing incomplete input](repair.md)).
 
 ## Output options
 
-| Option | Effect |
-| --- | --- |
-| `-o`, `--output <FILE>` | Write the result to `FILE` instead of standard output |
-| `-p`, `--pretty` | Indent the output |
-| `--indent <INDENT>` | Spaces per indentation level (default `2`) |
-| `-c`, `--compact` | Write everything on one line with no extra whitespace |
-| `-v`, `--validate` | Check the input and print `Valid JSON` instead of the value |
+| Option                  | Effect                                                      |
+| ----------------------- | ----------------------------------------------------------- |
+| `-o`, `--output <FILE>` | Write the result to `FILE` instead of standard output       |
+| `-p`, `--pretty`        | Indent the output                                           |
+| `--indent <INDENT>`     | Spaces per indentation level (default `2`)                  |
+| `-c`, `--compact`       | Write everything on one line with no extra whitespace       |
+| `-v`, `--validate`      | Check the input and print `Valid JSON` instead of the value |
 
 Without `--pretty` or `--compact`, objects and arrays are indented and
 scalars (strings, numbers, booleans, `null`) are written on one line. No
@@ -53,27 +53,27 @@ the file: `settings.conf is valid JSON`.
 Each flag switches off one extension. They map to the
 [parser options](options.md) of the same name.
 
-| Flag | Disables |
-| --- | --- |
-| `--no-comments` | `//`, `#` and `/* … */` comments |
-| `--no-trailing-commas` | trailing commas |
-| `--no-unquoted-keys` | unquoted object keys |
-| `--no-single-quotes` | single-quoted strings |
+| Flag                      | Disables                                            |
+| ------------------------- | --------------------------------------------------- |
+| `--no-comments`           | `//`, `#` and `/* … */` comments                    |
+| `--no-trailing-commas`    | trailing commas                                     |
+| `--no-unquoted-keys`      | unquoted object keys                                |
+| `--no-single-quotes`      | single-quoted strings                               |
 | `--no-implicit-top-level` | objects and arrays without outer braces or brackets |
-| `--no-newline-as-comma` | newlines as separators |
-| `--max-depth <MAX_DEPTH>` | maximum nesting depth (default `128`) |
+| `--no-newline-as-comma`   | newlines as separators                              |
+| `--max-depth <MAX_DEPTH>` | maximum nesting depth (default `128`)               |
 
 ## Input modes
 
-| Option | Effect |
-| --- | --- |
-| `--ndjson` | Treat the input as newline-delimited JSON: one value per line |
-| `--parallel-parse` | Parse one large input with the parallel parser |
-| `--chunk-size <CHUNK_SIZE>` | Minimum chunk size in bytes for parallel parsing (default `65536`) |
+| Option                        | Effect                                                               |
+| ----------------------------- | -------------------------------------------------------------------- |
+| `--ndjson`                    | Treat the input as newline-delimited JSON: one value per line        |
+| `--parallel-parse`            | Parse one large input with the parallel parser                       |
+| `--chunk-size <CHUNK_SIZE>`   | Minimum chunk size in bytes for parallel parsing (default `65536`)   |
 | `--max-threads <MAX_THREADS>` | Thread limit for parallel parsing; `0` means automatic (default `0`) |
-| `-j`, `--parallel` | Process several input files at the same time |
-| `-w`, `--watch` | Process the files, then reprocess each one when it changes |
-| `--lms` | Run `lms ls --json --llm` and parse its output |
+| `-j`, `--parallel`            | Process several input files at the same time                         |
+| `-w`, `--watch`               | Process the files, then reprocess each one when it changes           |
+| `--lms`                       | Run `lms ls --json --llm` and parse its output                       |
 
 `--chunk-size` and `--max-threads` apply to both `--parallel-parse` and
 `--ndjson`.
@@ -92,12 +92,12 @@ until you stop it.
 
 ## Error and repair options
 
-| Option | Effect |
-| --- | --- |
-| `--verbose-errors` | Report the line and column of a parse error and show the lines around it |
-| `-r`, `--repair` | Close input that ends inside open objects or arrays, and warn about it |
+| Option             | Effect                                                                      |
+| ------------------ | --------------------------------------------------------------------------- |
+| `--verbose-errors` | Report the line and column of a parse error and show the lines around it    |
+| `-r`, `--repair`   | Close input that ends inside open objects or arrays, and warn about it      |
 | `--repair-details` | Requires `--repair`; the repair report is the same as with `--repair` alone |
-| `--fallback` | Accepted for compatibility; the strict-then-forgiving fallback always runs |
+| `--fallback`       | Accepted for compatibility; the strict-then-forgiving fallback always runs  |
 
 `--repair` cannot be combined with `--watch`, `--ndjson` or `--parallel-parse`.
 
@@ -154,15 +154,15 @@ vexy-json --no-comments --no-trailing-commas --no-unquoted-keys \
 
 ## Exit status
 
-| Status | Meaning |
-| --- | --- |
-| `0` | All inputs parsed (or were empty) |
-| `1` | A file was missing, the input was not UTF-8, parsing failed or a repair was unsafe |
-| `2` | Invalid command-line arguments, such as `--repair` together with `--ndjson` |
+| Status | Meaning                                                                            |
+| ------ | ---------------------------------------------------------------------------------- |
+| `0`    | All inputs parsed (or were empty)                                                  |
+| `1`    | A file was missing, the input was not UTF-8, parsing failed or a repair was unsafe |
+| `2`    | Invalid command-line arguments, such as `--repair` together with `--ndjson`        |
 
 ## Other options
 
-| Option | Effect |
-| --- | --- |
-| `-h`, `--help` | Print help; `-h` prints a summary |
-| `-V`, `--version` | Print the version |
+| Option            | Effect                            |
+| ----------------- | --------------------------------- |
+| `-h`, `--help`    | Print help; `-h` prints a summary |
+| `-V`, `--version` | Print the version                 |

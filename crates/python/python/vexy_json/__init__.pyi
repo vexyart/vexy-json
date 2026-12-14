@@ -12,7 +12,9 @@ import numpy as np
 import pandas as pd
 
 # JSON Value Types
-JSONValue = Union[None, bool, int, float, str, List['JSONValue'], Dict[str, 'JSONValue']]
+JSONValue = Union[
+    None, bool, int, float, str, List["JSONValue"], Dict[str, "JSONValue"]
+]
 
 # File-like object type
 FileObject = Union[IO[str], IO[bytes]]
@@ -20,16 +22,16 @@ FileObject = Union[IO[str], IO[bytes]]
 def parse_json(input: str) -> JSONValue:
     """
     Parse a JSON string with default options (all forgiving features enabled).
-    
+
     Args:
         input: The JSON string to parse
-        
+
     Returns:
         The parsed JSON as a Python object (dict, list, str, int, float, bool, or None)
-        
+
     Raises:
         ValueError: If the input is not valid JSON
-        
+
     Example:
         >>> import vexy_json
         >>> result = vexy_json.parse('{"key": "value", trailing: true,}')
@@ -54,7 +56,7 @@ def parse_with_options_py(
 ) -> JSONValue:
     """
     Parse a JSON string with custom options.
-    
+
     Args:
         input: The JSON string to parse
         allow_comments: Allow single-line and multi-line comments. Defaults to True.
@@ -68,13 +70,13 @@ def parse_with_options_py(
         max_repairs: Maximum number of repairs to attempt. Defaults to 100.
         fast_repair: Prefer speed over repair quality. Defaults to False.
         report_repairs: Report all repairs made. Defaults to True.
-        
+
     Returns:
         The parsed JSON as a Python object
-        
+
     Raises:
         ValueError: If the input is not valid JSON
-        
+
     Example:
         >>> import vexy_json
         >>> result = vexy_json.parse_with_options('key: value', implicit_top_level=True)
@@ -86,13 +88,13 @@ def parse_with_options_py(
 def is_valid(input: str) -> bool:
     """
     Check if a string is valid JSON/Vexy JSON.
-    
+
     Args:
         input: The JSON string to validate
-        
+
     Returns:
         True if the input is valid, False otherwise
-        
+
     Example:
         >>> import vexy_json
         >>> vexy_json.is_valid('{"valid": true}')
@@ -105,17 +107,17 @@ def is_valid(input: str) -> bool:
 def dumps(obj: Any, indent: Optional[int] = None) -> str:
     """
     Dumps a Python object to a JSON string.
-    
+
     Args:
         obj: The Python object to serialize
         indent: Number of spaces for indentation. If None, output is compact.
-        
+
     Returns:
         The JSON string representation
-        
+
     Raises:
         TypeError: If the object cannot be serialized to JSON
-        
+
     Example:
         >>> import vexy_json
         >>> data = {'key': 'value', 'number': 42}
@@ -129,17 +131,17 @@ def dumps(obj: Any, indent: Optional[int] = None) -> str:
 def load(fp: FileObject, **kwargs: Any) -> JSONValue:
     """
     Load JSON from a file-like object.
-    
+
     Args:
         fp: A file-like object supporting .read()
         **kwargs: Additional arguments passed to parse_with_options
-        
+
     Returns:
         The parsed JSON as a Python object
-        
+
     Raises:
         ValueError: If the content is not valid JSON
-        
+
     Example:
         >>> import vexy_json
         >>> with open('data.json', 'r') as f:
@@ -150,15 +152,15 @@ def load(fp: FileObject, **kwargs: Any) -> JSONValue:
 def dump(obj: Any, fp: FileObject, indent: Optional[int] = None) -> None:
     """
     Dump JSON to a file-like object.
-    
+
     Args:
         obj: The Python object to serialize
         fp: A file-like object supporting .write()
         indent: Number of spaces for indentation
-        
+
     Raises:
         TypeError: If the object cannot be serialized
-        
+
     Example:
         >>> import vexy_json
         >>> data = {'key': 'value'}
@@ -170,18 +172,18 @@ def dump(obj: Any, fp: FileObject, indent: Optional[int] = None) -> None:
 def loads_numpy(input: str, dtype: Optional[str] = None) -> np.ndarray:
     """
     Parse JSON array directly to NumPy array (if NumPy is available).
-    
+
     Args:
         input: The JSON array string to parse
         dtype: NumPy dtype for the array. Defaults to auto-detection.
-        
+
     Returns:
         The parsed array as a NumPy array
-        
+
     Raises:
         ValueError: If the input is not a valid JSON array
         ImportError: If NumPy is not available
-        
+
     Example:
         >>> import vexy_json
         >>> arr = vexy_json.loads_numpy('[1, 2, 3, 4, 5]')
@@ -193,14 +195,14 @@ def loads_numpy(input: str, dtype: Optional[str] = None) -> np.ndarray:
 def loads_numpy_zerocopy(input: str, dtype: Optional[str] = None) -> np.ndarray:
     """
     Parse JSON array with zero-copy optimization for numeric data.
-    
+
     Args:
         input: The JSON array string to parse
         dtype: Target dtype for the array
-        
+
     Returns:
         The parsed array with zero-copy optimization when possible
-        
+
     Example:
         >>> import vexy_json
         >>> arr = vexy_json.loads_numpy_zerocopy('[1.0, 2.0, 3.0]', dtype='float64')
@@ -210,14 +212,14 @@ def loads_numpy_zerocopy(input: str, dtype: Optional[str] = None) -> np.ndarray:
 def loads_dataframe(input: str, orient: str = "records") -> pd.DataFrame:
     """
     Convert JSON object to pandas DataFrame (if pandas is available).
-    
+
     Args:
         input: The JSON string to parse (should be an object or array of objects)
         orient: DataFrame orientation. Defaults to 'records'.
-        
+
     Returns:
         The parsed JSON as a DataFrame
-        
+
     Example:
         >>> import vexy_json
         >>> df = vexy_json.loads_dataframe('[{"a": 1, "b": 2}, {"a": 3, "b": 4}]')
@@ -229,18 +231,18 @@ def loads_dataframe(input: str, orient: str = "records") -> pd.DataFrame:
 class StreamingParser:
     """
     Streaming JSON parser with context manager support.
-    
+
     This class provides a streaming JSON parser that can be used with Python's
     context manager protocol (`with` statement) for efficient processing of large
     JSON files or streams.
-    
+
     Example:
         >>> import vexy_json
         >>> with vexy_json.StreamingParser() as parser:
         ...     for item in parser.parse_stream(file_handle):
         ...         print(item)
     """
-    
+
     def __init__(
         self,
         allow_comments: bool = True,
@@ -257,7 +259,7 @@ class StreamingParser:
     ) -> None:
         """
         Create a new streaming parser.
-        
+
         Args:
             allow_comments: Allow single-line and multi-line comments
             allow_trailing_commas: Allow trailing commas in arrays and objects
@@ -272,11 +274,11 @@ class StreamingParser:
             report_repairs: Report all repairs made
         """
         ...
-    
-    def __enter__(self) -> 'StreamingParser':
+
+    def __enter__(self) -> "StreamingParser":
         """Context manager entry."""
         ...
-    
+
     def __exit__(
         self,
         exc_type: Optional[type] = None,
@@ -285,34 +287,34 @@ class StreamingParser:
     ) -> bool:
         """Context manager exit."""
         ...
-    
+
     def parse_stream(self, fp: FileObject) -> Iterator[JSONValue]:
         """
         Parse a stream of JSON objects.
-        
+
         Args:
             fp: A file-like object supporting .read() or .readline()
-            
+
         Returns:
             Iterator of parsed JSON objects
-            
+
         Example:
             >>> with vexy_json.StreamingParser() as parser:
             ...     for item in parser.parse_stream(file_handle):
             ...         process(item)
         """
         ...
-    
+
     def parse_lines(self, fp: FileObject) -> Iterator[JSONValue]:
         """
         Parse lines from a file as individual JSON objects (NDJSON format).
-        
+
         Args:
             fp: A file-like object supporting .readline()
-            
+
         Returns:
             Iterator of parsed JSON objects
-            
+
         Example:
             >>> with vexy_json.StreamingParser() as parser:
             ...     for item in parser.parse_lines(file_handle):

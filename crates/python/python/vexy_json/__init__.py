@@ -2,7 +2,7 @@
 vexy_json - A forgiving JSON parser for Python.
 
 This module provides Python bindings for the vexy_json library, a forgiving JSON parser.
-It allows parsing of "forgiving" JSON that includes features like comments, trailing 
+It allows parsing of "forgiving" JSON that includes features like comments, trailing
 commas, unquoted keys, and more.
 
 Features:

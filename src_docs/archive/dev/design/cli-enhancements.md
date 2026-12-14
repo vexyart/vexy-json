@@ -12,11 +12,13 @@ This document outlines the design for comprehensive CLI enhancements to the vexy
 ## Current State Analysis
 
 **Existing CLI Features:**
+
 - Basic stdin JSON parsing and compact output
 - Comment-aware JSON processing (for non-comment content)
 - Simple error reporting
 
 **Limitations:**
+
 - No file input/output options
 - No pretty printing or formatting options
 - No batch processing capabilities
@@ -27,13 +29,14 @@ This document outlines the design for comprehensive CLI enhancements to the vexy
 ## Enhancement Goals
 
 1. **User Experience**: Make vexy_json the go-to CLI tool for JSON processing
-2. **Feature Parity**: Match or exceed capabilities of popular JSON tools (jq, jsonlint)
-3. **Rust Integration**: Leverage Rust's performance and safety for robust operations
-4. **Flexibility**: Support various workflows from simple formatting to complex transformations
+1. **Feature Parity**: Match or exceed capabilities of popular JSON tools (jq, jsonlint)
+1. **Rust Integration**: Leverage Rust's performance and safety for robust operations
+1. **Flexibility**: Support various workflows from simple formatting to complex transformations
 
 ## Proposed CLI Interface
 
 ### Basic Usage (Enhanced)
+
 ```bash
 # Current (unchanged for compatibility)
 echo '{"key": "value"}' | vexy_json
@@ -49,6 +52,7 @@ vexy_json *.json                        # Glob support
 ```
 
 ### Formatting Options
+
 ```bash
 # Pretty printing (default when output is terminal)
 vexy_json --pretty input.json
@@ -67,6 +71,7 @@ vexy_json --sort-keys input.json
 ```
 
 ### Validation and Analysis
+
 ```bash
 # Validate only (exit code indicates success/failure)
 vexy_json --validate input.json
@@ -82,6 +87,7 @@ vexy_json --explain input.json   # Show what forgiving features were used
 ```
 
 ### Parser Options Control
+
 ```bash
 # Disable specific forgiving features
 vexy_json --no-comments input.json
@@ -97,6 +103,7 @@ vexy_json --newline-as-comma input.json
 ```
 
 ### Watch Mode
+
 ```bash
 # Watch file for changes
 vexy_json --watch input.json
@@ -110,6 +117,7 @@ vexy_json -w ./config/
 ```
 
 ### Batch Processing
+
 ```bash
 # Process all JSON files in directory
 vexy_json --batch ./data/ --output-dir ./processed/
@@ -122,6 +130,7 @@ vexy_json --parallel ./data/*.json
 ```
 
 ### Query and Filtering (Future Enhancement)
+
 ```bash
 # Basic path extraction (jq-like)
 vexy_json input.json --get ".users[0].name"
@@ -134,6 +143,7 @@ vexy_json input.json --filter ".age > 30"
 ```
 
 ### Output Control
+
 ```bash
 # Output to stderr instead of stdout
 vexy_json --stderr input.json
@@ -148,6 +158,7 @@ vexy_json --output-format toml input.json  # Future
 ```
 
 ### Advanced Features
+
 ```bash
 # Diff two JSON files (structural comparison)
 vexy_json --diff file1.json file2.json
@@ -167,36 +178,42 @@ vexy_json --profile large-file.json
 ### Core Components
 
 1. **CLI Parser (clap v4)**
+
    - Comprehensive argument parsing
    - Subcommands for complex operations
    - Environment variable support
    - Shell completion generation
 
-2. **Input/Output Manager**
+1. **Input/Output Manager**
+
    - File handling with proper error recovery
    - Streaming support for large files
    - Memory-mapped files for performance
    - Progress bars for long operations
 
-3. **Formatter Engine**
+1. **Formatter Engine**
+
    - Pretty printing with configurable indentation
    - Compact output optimization
    - Key sorting algorithms
    - Color output support (when terminal detected)
 
-4. **Validator Module**
+1. **Validator Module**
+
    - Strict mode validation
    - Feature usage detection and reporting
    - Statistics collection
    - Error context extraction
 
-5. **Watch System (notify crate)**
+1. **Watch System (notify crate)**
+
    - File system monitoring
    - Debouncing for rapid changes
    - Directory watching with filters
    - Change notification system
 
-6. **Batch Processor**
+1. **Batch Processor**
+
    - Parallel processing with rayon
    - Progress tracking
    - Error aggregation
@@ -205,22 +222,25 @@ vexy_json --profile large-file.json
 ### Error Handling Strategy
 
 1. **Contextual Errors**
+
    ```
    Error at line 5, column 12:
      4 |     "name": "John",
      5 |     age: 30,
               ^^^
    Expected quoted key, found unquoted identifier 'age'
-   
+
    Hint: Use --allow-unquoted-keys to permit this syntax
    ```
 
-2. **Error Recovery**
+1. **Error Recovery**
+
    - Continue processing other files in batch mode
    - Provide partial output where possible
    - Suggest fixes for common issues
 
-3. **Exit Codes**
+1. **Exit Codes**
+
    - 0: Success
    - 1: Parse error
    - 2: I/O error
@@ -230,16 +250,19 @@ vexy_json --profile large-file.json
 ### Performance Considerations
 
 1. **Streaming Architecture**
+
    - Process large files without loading entirely into memory
    - Incremental parsing for watch mode
    - Lazy evaluation where possible
 
-2. **Parallel Processing**
+1. **Parallel Processing**
+
    - Use rayon for multi-file operations
    - Configurable thread pool size
    - Work-stealing for load balancing
 
-3. **Optimization Strategies**
+1. **Optimization Strategies**
+
    - SIMD operations for string processing
    - Memory pooling for repeated allocations
    - Zero-copy parsing where applicable
@@ -247,21 +270,25 @@ vexy_json --profile large-file.json
 ## Testing Strategy
 
 ### Unit Tests
+
 - Each CLI option tested independently
 - Error case coverage
 - Edge cases (empty files, huge files, special characters)
 
 ### Integration Tests
+
 - End-to-end command execution
 - File I/O operations
 - Pipe and redirection handling
 
 ### Performance Tests
+
 - Benchmark against other JSON tools
 - Memory usage profiling
 - Large file handling
 
 ### Compatibility Tests
+
 - Ensure backward compatibility
 - Test on different platforms
 - Shell integration testing
@@ -269,16 +296,19 @@ vexy_json --profile large-file.json
 ## Documentation Plan
 
 ### Man Page
+
 - Comprehensive option documentation
 - Examples for common use cases
 - Troubleshooting section
 
 ### README Updates
+
 - Quick start guide
 - Feature comparison table
 - Migration guide from other tools
 
 ### Interactive Help
+
 - Context-sensitive help
 - Did-you-mean suggestions
 - Example snippets in error messages
@@ -286,24 +316,28 @@ vexy_json --profile large-file.json
 ## Migration Path
 
 ### Phase 1: Core Enhancements (Week 1-2)
+
 - File I/O support
 - Pretty printing
 - Basic validation
 - Enhanced error messages
 
 ### Phase 2: Advanced Features (Week 3-4)
+
 - Watch mode
 - Batch processing
 - Parser option controls
 - Statistics
 
 ### Phase 3: Power Features (Week 5-6)
+
 - Parallel processing
 - Query/filtering basics
 - Diff/merge operations
 - Performance optimizations
 
 ### Phase 4: Polish (Week 7-8)
+
 - Documentation
 - Shell completions
 - Testing and benchmarking
@@ -311,18 +345,18 @@ vexy_json --profile large-file.json
 
 ## Success Metrics
 
-1. **Performance**: Process 1MB JSON in <100ms
-2. **Usability**: 90% of operations require no manual reference
-3. **Compatibility**: 100% backward compatibility maintained
-4. **Reliability**: Zero panics in production use
-5. **Adoption**: Featured in awesome-rust JSON tools section
+1. **Performance**: Process 1MB JSON in \<100ms
+1. **Usability**: 90% of operations require no manual reference
+1. **Compatibility**: 100% backward compatibility maintained
+1. **Reliability**: Zero panics in production use
+1. **Adoption**: Featured in awesome-rust JSON tools section
 
 ## Open Questions
 
 1. Should we implement a full jq-compatible query language?
-2. How much functionality should be in the core vs. plugins?
-3. Should we support YAML/TOML output in v1?
-4. What level of JSON Schema support is needed?
+1. How much functionality should be in the core vs. plugins?
+1. Should we support YAML/TOML output in v1?
+1. What level of JSON Schema support is needed?
 
 ## Conclusion
 

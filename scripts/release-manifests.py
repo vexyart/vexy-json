@@ -89,7 +89,9 @@ def dependency_fields(lines: list[str]) -> dict[str, dict[str, str | bool]]:
         if match := STRING.match(line):
             dependencies.setdefault(current, {})[match.group(1)] = match.group(2)
         elif match := BOOLEAN.match(line):
-            dependencies.setdefault(current, {})[match.group(1)] = match.group(2) == "true"
+            dependencies.setdefault(current, {})[match.group(1)] = (
+                match.group(2) == "true"
+            )
     return dependencies
 
 
@@ -115,22 +117,36 @@ def validate(expected: str | None = None) -> str:
         if not isinstance(name, str) or not isinstance(version, str):
             raise ManifestError(f"{relative}: [package] name/version must be strings")
         if not SEMVER.fullmatch(version):
-            raise ManifestError(f"{relative}: package version is not canonical SemVer: {version}")
+            raise ManifestError(
+                f"{relative}: package version is not canonical SemVer: {version}"
+            )
         packages.add(name)
         versions.add(version)
 
         if name in PUBLISHABLE:
-            missing = sorted(field for field in REQUIRED_METADATA if not package.get(field))
+            missing = sorted(
+                field for field in REQUIRED_METADATA if not package.get(field)
+            )
             if missing:
-                raise ManifestError(f"{relative}: publishable package lacks {', '.join(missing)}")
+                raise ManifestError(
+                    f"{relative}: publishable package lacks {', '.join(missing)}"
+                )
             text = "".join(lines)
-            if not re.search(r"^\s*publish\s*=\s*\[\s*\"crates-io\"\s*]\s*$", text, re.M):
-                raise ManifestError(f"{relative}: publishable package must allow only crates-io")
+            if not re.search(
+                r"^\s*publish\s*=\s*\[\s*\"crates-io\"\s*]\s*$", text, re.M
+            ):
+                raise ManifestError(
+                    f"{relative}: publishable package must allow only crates-io"
+                )
         elif name in PRIVATE:
             if package.get("publish") is not False:
-                raise ManifestError(f"{relative}: private package must set publish = false")
+                raise ManifestError(
+                    f"{relative}: private package must set publish = false"
+                )
         else:
-            raise ManifestError(f"{relative}: package is outside the release allowlist: {name}")
+            raise ManifestError(
+                f"{relative}: package is outside the release allowlist: {name}"
+            )
 
         dependencies = dependency_fields(lines)
         if set(dependencies) != EXPECTED_DEPENDENCIES[relative]:
@@ -141,7 +157,9 @@ def validate(expected: str | None = None) -> str:
             )
         for dependency, fields in dependencies.items():
             if not fields.get("path"):
-                raise ManifestError(f"{relative}: internal dependency {dependency} lacks path")
+                raise ManifestError(
+                    f"{relative}: internal dependency {dependency} lacks path"
+                )
             if fields.get("version") != f"={version}":
                 raise ManifestError(
                     f"{relative}: internal dependency {dependency} must require ={version}"
@@ -150,12 +168,16 @@ def validate(expected: str | None = None) -> str:
     if packages != INTERNAL:
         missing = sorted(INTERNAL - packages)
         extra = sorted(packages - INTERNAL)
-        raise ManifestError(f"package allowlist mismatch; missing={missing}, extra={extra}")
+        raise ManifestError(
+            f"package allowlist mismatch; missing={missing}, extra={extra}"
+        )
     if len(versions) != 1:
         raise ManifestError(f"workspace package versions differ: {sorted(versions)}")
     version = versions.pop()
     if expected is not None and version != expected:
-        raise ManifestError(f"workspace version {version} does not equal expected {expected}")
+        raise ManifestError(
+            f"workspace version {version} does not equal expected {expected}"
+        )
     return version
 
 
@@ -188,7 +210,11 @@ def replace_version(lines: list[str], version: str) -> list[str]:
             package_replaced = True
             continue
         dependency = DEPENDENCY_SECTION.match(section)
-        if dependency and dependency.group(1) in INTERNAL and PACKAGE_VERSION.match(line):
+        if (
+            dependency
+            and dependency.group(1) in INTERNAL
+            and PACKAGE_VERSION.match(line)
+        ):
             name = dependency.group(1)
             result.append(PACKAGE_VERSION.sub(rf'\g<1>"={version}"\g<2>', line))
             dependency_replaced.add(name)
@@ -224,7 +250,9 @@ def synchronize(version: str) -> None:
 
 def next_patch(tags: list[str]) -> str:
     """Return the patch after the highest canonical v-prefixed SemVer tag."""
-    versions = [tuple(map(int, match.groups())) for tag in tags if (match := TAG.fullmatch(tag))]
+    versions = [
+        tuple(map(int, match.groups())) for tag in tags if (match := TAG.fullmatch(tag))
+    ]
     if not versions:
         raise ManifestError("no canonical vMAJOR.MINOR.PATCH tag found")
     major, minor, patch = max(versions)

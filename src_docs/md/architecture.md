@@ -9,16 +9,16 @@ interfaces behave as they do.
 The repository is one Cargo workspace. The root package `vexy-json` is the
 facade crate; the other crates live in `crates/`:
 
-| Path | Crate | Role |
-| --- | --- | --- |
-| `crates/core` | `vexy-json-core` | Lexers, parsers, errors, repair, streaming, parallel and transform modules |
-| `crates/cli` | `vexy-json-cli` | The `vexy-json` binary (`clap`, `tokio`, `rayon`, `notify`) |
-| `crates/python` | `vexy-json-python` | PyO3 extension, packaged with maturin as `vexy-json` on PyPI |
-| `crates/wasm` | `vexy-json-wasm` | `wasm-bindgen` exports for JavaScript |
-| `crates/c-api` | `vexy-json-c-api` | C ABI and the `vexy_json.h` header |
-| `crates/serde` | `vexy-json-serde` | `SerdeValue` wrapper |
-| `crates/test-utils` | `vexy-json-test-utils` | Helpers for the test suite |
-| `src/` | `vexy-json` | Re-exports from the core and Serde crates |
+| Path                | Crate                  | Role                                                                       |
+| ------------------- | ---------------------- | -------------------------------------------------------------------------- |
+| `crates/core`       | `vexy-json-core`       | Lexers, parsers, errors, repair, streaming, parallel and transform modules |
+| `crates/cli`        | `vexy-json-cli`        | The `vexy-json` binary (`clap`, `tokio`, `rayon`, `notify`)                |
+| `crates/python`     | `vexy-json-python`     | PyO3 extension, packaged with maturin as `vexy-json` on PyPI               |
+| `crates/wasm`       | `vexy-json-wasm`       | `wasm-bindgen` exports for JavaScript                                      |
+| `crates/c-api`      | `vexy-json-c-api`      | C ABI and the `vexy_json.h` header                                         |
+| `crates/serde`      | `vexy-json-serde`      | `SerdeValue` wrapper                                                       |
+| `crates/test-utils` | `vexy-json-test-utils` | Helpers for the test suite                                                 |
+| `src/`              | `vexy-json`            | Re-exports from the core and Serde crates                                  |
 
 Other top-level directories:
 
@@ -65,12 +65,12 @@ The parser is a recursive descent parser. It keeps a depth counter in
 `max_depth`. For the example it:
 
 1. sees `{` and starts an object;
-2. reads the unquoted key `a` (allowed by `allow_unquoted_keys`), the colon and
+1. reads the unquoted key `a` (allowed by `allow_unquoted_keys`), the colon and
    the number `1`;
-3. reads the key `b` and an array; inside it, the comma before `]` is a
+1. reads the key `b` and an array; inside it, the comma before `]` is a
    trailing comma (allowed by `allow_trailing_commas`);
-4. accepts the comma before `}` for the same reason;
-5. returns `Value::Object` with the members `a` → `Integer(1)` and
+1. accepts the comma before `}` for the same reason;
+1. returns `Value::Object` with the members `a` → `Integer(1)` and
    `b` → `Array([Integer(2)])`.
 
 At the top level, the parser checks for a key followed by `:` (implicit
@@ -97,12 +97,12 @@ with repair turned off, and adds its own end-of-input repair on top (see
 The core returns `Value`. Each interface converts it differently, which
 explains some of their differences:
 
-| Interface | Conversion |
-| --- | --- |
-| CLI | Its own formatter, with string escaping, compact or indented |
-| Python | Builds `dict`, `list` and scalar objects directly |
+| Interface   | Conversion                                                                        |
+| ----------- | --------------------------------------------------------------------------------- |
+| CLI         | Its own formatter, with string escaping, compact or indented                      |
+| Python      | Builds `dict`, `list` and scalar objects directly                                 |
 | WebAssembly | Prints `Value` with `Display`, re-reads it with `serde_json`, prints compact JSON |
-| C | Serializes `Value` with its derived Serde implementation (tagged form) |
+| C           | Serializes `Value` with its derived Serde implementation (tagged form)            |
 
 Because `Display` does not escape strings, the WebAssembly round trip fails on
 strings with escaped quotes or control characters. See
@@ -110,15 +110,15 @@ strings with escaped quotes or control characters. See
 
 ## Build and publication
 
-| Script or workflow | Purpose |
-| --- | --- |
-| `build.sh` | Full local gate: format, Clippy, build, tests, doctests, examples, Python wheel and tests, documentation |
-| `build.sh docs` | Documentation only (calls `src_docs/build.sh`) |
-| `scripts/build-wasm.sh` | Builds the WebAssembly module into `src_docs/md/pkg/` |
-| `publish.sh` | Tags a release and publishes the crates and the Python package |
-| `.github/workflows/ci.yml` | Tests on pushes and pull requests |
+| Script or workflow              | Purpose                                                                                                                |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `build.sh`                      | Full local gate: format, Clippy, build, tests, doctests, examples, Python wheel and tests, documentation               |
+| `build.sh docs`                 | Documentation only (calls `src_docs/build.sh`)                                                                         |
+| `scripts/build-wasm.sh`         | Builds the WebAssembly module into `src_docs/md/pkg/`                                                                  |
+| `publish.sh`                    | Tags a release and publishes the crates and the Python package                                                         |
+| `.github/workflows/ci.yml`      | Tests on pushes and pull requests                                                                                      |
 | `.github/workflows/release.yml` | On a `v*` tag: tests, then builds CLI binaries, the macOS installer and the WebAssembly archive for the GitHub release |
-| `.github/workflows/docs.yml` | On pushes that change `src_docs/` or the WebAssembly sources: rebuilds this site into `docs/` |
+| `.github/workflows/docs.yml`    | On pushes that change `src_docs/` or the WebAssembly sources: rebuilds this site into `docs/`                          |
 
 GitHub Pages serves the `docs/` folder of the `main` branch at
 `https://vexy.dev/vexy-json/`.

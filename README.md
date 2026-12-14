@@ -85,8 +85,7 @@ Python selected by `uv` with:
 ./install.sh
 ```
 
-The installer resolves one unmanaged interpreter with `uv python find --system
---no-managed-python`, builds a matching native wheel, and installs it explicitly
+The installer resolves one unmanaged interpreter with `uv python find --system --no-managed-python`, builds a matching native wheel, and installs it explicitly
 with `uv pip install --system`. Pass `--prefix PATH` to change only the Rust CLI
 installation prefix.
 

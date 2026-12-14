@@ -12,9 +12,9 @@ This document outlines the design for Python bindings for the vexy_json library,
 ## Core Design Principles
 
 1. **Idiomatic Python**: API should feel natural to Python developers
-2. **Performance First**: Minimize Python/Rust round-trips
-3. **Compatibility**: Similar to standard json library where possible
-4. **Extensibility**: Support for streaming and advanced features
+1. **Performance First**: Minimize Python/Rust round-trips
+1. **Compatibility**: Similar to standard json library where possible
+1. **Extensibility**: Support for streaming and advanced features
 
 ## API Structure
 
@@ -253,10 +253,10 @@ def iter_arrays(s: str, **kwargs) -> Iterator[Any]:
 ## Implementation Strategy
 
 1. **Phase 1**: Core `loads()`, `dumps()`, `is_valid()` functions
-2. **Phase 2**: `ParserOptions` class and advanced parsing
-3. **Phase 3**: Streaming parser with events
-4. **Phase 4**: NDJSON support and file operations
-5. **Phase 5**: Performance optimizations and async support
+1. **Phase 2**: `ParserOptions` class and advanced parsing
+1. **Phase 3**: Streaming parser with events
+1. **Phase 4**: NDJSON support and file operations
+1. **Phase 5**: Performance optimizations and async support
 
 ## Compatibility Notes
 

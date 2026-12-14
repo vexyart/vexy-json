@@ -13,60 +13,67 @@ The `vexy_json` project uses a multi-crate Cargo workspace structure with Jekyll
 
 ### Workspace Structure
 
-*   **Root**: Multi-crate workspace with `Cargo.toml` defining members
-*   **`crates/core`**: Core parsing functionality and AST types
-*   **`crates/cli`**: Command-line interface binary
-*   **`crates/wasm`**: WebAssembly bindings for browser use
-*   **`crates/serde`**: Serde integration for serialization support
-*   **`crates/test-utils`**: Shared testing utilities
+- **Root**: Multi-crate workspace with `Cargo.toml` defining members
+- **`crates/core`**: Core parsing functionality and AST types
+- **`crates/cli`**: Command-line interface binary
+- **`crates/wasm`**: WebAssembly bindings for browser use
+- **`crates/serde`**: Serde integration for serialization support
+- **`crates/test-utils`**: Shared testing utilities
 
 ### Web Tools Structure
 
-*   `docs/`: The root directory for the GitHub Pages site.
-    *   `_config.yml`: Jekyll configuration file.
-    *   `tool.html`: Vexy JSON interactive tool (WebAssembly-powered)
-    *   `the reference implementation.html`: Jsonic interactive tool (CDN-powered)
-    *   `vexy-json-tool.md`: Jekyll wrapper for Vexy JSON tool
-    *   `vexy-json-tool.md`: Jekyll wrapper for Jsonic tool
-    *   `tool.md`: Tools overview page
-    *   `assets/`: Static assets for the web tools.
-        *   `css/`: CSS files, including `tool.css` and `enhanced-features.css`.
-        *   `js/`: JavaScript files for both tools
-    *   `pkg/`: Contains the compiled WebAssembly module (`vexy_json_bg.wasm`, `vexy_json.js`, `vexy_json.d.ts`).
+- `docs/`: The root directory for the GitHub Pages site.
+  - `_config.yml`: Jekyll configuration file.
+  - `tool.html`: Vexy JSON interactive tool (WebAssembly-powered)
+  - `the reference implementation.html`: Jsonic interactive tool (CDN-powered)
+  - `vexy-json-tool.md`: Jekyll wrapper for Vexy JSON tool
+  - `vexy-json-tool.md`: Jekyll wrapper for Jsonic tool
+  - `tool.md`: Tools overview page
+  - `assets/`: Static assets for the web tools.
+    - `css/`: CSS files, including `tool.css` and `enhanced-features.css`.
+    - `js/`: JavaScript files for both tools
+  - `pkg/`: Contains the compiled WebAssembly module (`vexy_json_bg.wasm`, `vexy_json.js`, `vexy_json.d.ts`).
 
 ## Development Environment Setup
 
 To set up your development environment, you'll need:
 
-1.  **Rust and Cargo**: Follow the official Rust installation guide.
-2.  **`wasm-pack`**: Install with `cargo install wasm-pack`.
-3.  **Node.js and npm**: For managing JavaScript dependencies and running Jekyll.
-4.  **Ruby and Bundler**: For Jekyll. Follow the Jekyll installation guide.
+1. **Rust and Cargo**: Follow the official Rust installation guide.
+1. **`wasm-pack`**: Install with `cargo install wasm-pack`.
+1. **Node.js and npm**: For managing JavaScript dependencies and running Jekyll.
+1. **Ruby and Bundler**: For Jekyll. Follow the Jekyll installation guide.
 
 ### Build Process
 
-1.  **Build All Crates**: Navigate to the project root and run:
-    ```bash
-    ./build.sh
-    ```
-    This script handles formatting, linting, building, and testing all workspace crates.
+1. **Build All Crates**: Navigate to the project root and run:
 
-2.  **Build WebAssembly**: For WASM specifically:
-    ```bash
-    cd crates/wasm
-    wasm-pack build --target web --out-dir ../../docs/pkg
-    ```
+   ```bash
+   ./build.sh
+   ```
 
-3.  **Build Jekyll Site**: Navigate to the `docs/` directory and run:
-    ```bash
-    bundle install # First time setup
-    bundle exec jekyll build
-    ```
-    Or to serve locally for development:
-    ```bash
-    bundle exec jekyll serve
-    ```
-    The web tool will be accessible at `http://localhost:4000/tool.html` (or similar, depending on your Jekyll configuration).
+   This script handles formatting, linting, building, and testing all workspace crates.
+
+1. **Build WebAssembly**: For WASM specifically:
+
+   ```bash
+   cd crates/wasm
+   wasm-pack build --target web --out-dir ../../docs/pkg
+   ```
+
+1. **Build Jekyll Site**: Navigate to the `docs/` directory and run:
+
+   ```bash
+   bundle install # First time setup
+   bundle exec jekyll build
+   ```
+
+   Or to serve locally for development:
+
+   ```bash
+   bundle exec jekyll serve
+   ```
+
+   The web tool will be accessible at `http://localhost:4000/tool.html` (or similar, depending on your Jekyll configuration).
 
 ## Key Development Areas
 
@@ -74,25 +81,25 @@ To set up your development environment, you'll need:
 
 This file exposes Rust functions to JavaScript using `#[wasm_bindgen]`. When adding new functionality from the Rust core to the web tool, you'll modify this file.
 
-*   **`#[wasm_bindgen]`**: This macro handles the FFI (Foreign Function Interface) between Rust and JavaScript.
-*   **Error Handling**: Rust `Result` types are automatically converted to JavaScript exceptions. Ensure your Rust code handles errors gracefully.
-*   **Data Conversion**: `wasm_bindgen` handles conversion of basic types (strings, numbers, booleans, arrays, objects) between Rust and JavaScript. For complex types, you might need custom serialization/deserialization logic (e.g., using `serde` with `wasm-bindgen-serde`).
+- **`#[wasm_bindgen]`**: This macro handles the FFI (Foreign Function Interface) between Rust and JavaScript.
+- **Error Handling**: Rust `Result` types are automatically converted to JavaScript exceptions. Ensure your Rust code handles errors gracefully.
+- **Data Conversion**: `wasm_bindgen` handles conversion of basic types (strings, numbers, booleans, arrays, objects) between Rust and JavaScript. For complex types, you might need custom serialization/deserialization logic (e.g., using `serde` with `wasm-bindgen-serde`).
 
 ### JavaScript Logic (`docs/assets/js/tool.js`)
 
 This is the main JavaScript file for the web tool. It handles UI interactions, calls the WASM functions, and updates the display.
 
-*   **WASM Module Import**: The `pkg/vexy_json_wasm.js` module (generated by `wasm-pack`) is imported here.
-*   **Asynchronous Operations**: WASM module loading and initialization are asynchronous. Ensure you `await` the `init()` function.
-*   **UI Updates**: Use standard DOM manipulation to update the input/output areas, error messages, and other UI elements.
-*   **Event Listeners**: Attach event listeners to buttons, toggles, and text areas to respond to user actions.
+- **WASM Module Import**: The `pkg/vexy_json_wasm.js` module (generated by `wasm-pack`) is imported here.
+- **Asynchronous Operations**: WASM module loading and initialization are asynchronous. Ensure you `await` the `init()` function.
+- **UI Updates**: Use standard DOM manipulation to update the input/output areas, error messages, and other UI elements.
+- **Event Listeners**: Attach event listeners to buttons, toggles, and text areas to respond to user actions.
 
 ### Examples (`docs/assets/js/examples.js`)
 
 This file contains the data for the pre-loaded examples. To add new examples:
 
-1.  Define a new object in the `EXAMPLES` array with `category`, `name`, `input`, and `options` (if custom parser options are needed).
-2.  Ensure the `category` is consistent with existing categories or add a new one if appropriate.
+1. Define a new object in the `EXAMPLES` array with `category`, `name`, `input`, and `options` (if custom parser options are needed).
+1. Ensure the `category` is consistent with existing categories or add a new one if appropriate.
 
 ### Styling (`docs/assets/css/tool.css`, `enhanced-features.css`)
 
@@ -102,17 +109,17 @@ These CSS files define the visual appearance of the web tool. `tool.css` contain
 
 The web tool is part of a Jekyll static site. Key considerations:
 
-*   **Front Matter**: Each Markdown or HTML page uses YAML front matter to define layout, title, and navigation order.
-*   **Includes**: Jekyll allows reusing content snippets via `_includes/`.
-*   **Static Files**: Ensure all assets (JS, CSS, WASM files) are correctly placed and referenced so Jekyll copies them to the `_site` directory.
+- **Front Matter**: Each Markdown or HTML page uses YAML front matter to define layout, title, and navigation order.
+- **Includes**: Jekyll allows reusing content snippets via `_includes/`.
+- **Static Files**: Ensure all assets (JS, CSS, WASM files) are correctly placed and referenced so Jekyll copies them to the `_site` directory.
 
 ## Testing
 
 After making changes, always:
 
-1.  **Rebuild WASM**: Run `./build-wasm.sh`.
-2.  **Rebuild/Serve Jekyll**: Run `bundle exec jekyll build` or `bundle exec jekyll serve`.
-3.  **Test in Browser**: Open the `tool.html` page in your browser and thoroughly test all functionalities, especially those you've modified.
+1. **Rebuild WASM**: Run `./build-wasm.sh`.
+1. **Rebuild/Serve Jekyll**: Run `bundle exec jekyll build` or `bundle exec jekyll serve`.
+1. **Test in Browser**: Open the `tool.html` page in your browser and thoroughly test all functionalities, especially those you've modified.
 
 ## Contributing
 

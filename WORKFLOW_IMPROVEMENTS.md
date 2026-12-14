@@ -47,11 +47,13 @@ After the validation step, add these steps:
 ### 3. Fix Release Name Capitalization
 
 Change the release name in the "Create Release" step from:
+
 ```yaml
 release_name: VEXY_JSON v${{ steps.get_version.outputs.version }}
 ```
 
 To:
+
 ```yaml
 release_name: Vexy JSON v${{ steps.get_version.outputs.version }}
 ```
@@ -60,7 +62,7 @@ release_name: Vexy JSON v${{ steps.get_version.outputs.version }}
 
 Here's the complete updated `create-release` job section:
 
-```yaml
+````yaml
   create-release:
     name: Create Release
     runs-on: ubuntu-latest
@@ -179,20 +181,20 @@ Here's the complete updated `create-release` job section:
             - **Linux**: `vexy_json-${{ steps.get_version.outputs.version }}-linux-aarch64.tar.gz` - ARM64 binary
             - **Windows**: `vexy_json-${{ steps.get_version.outputs.version }}-windows-x86_64.zip` - x86_64 binary
             - **Source**: `vexy_json-${{ steps.get_version.outputs.version }}.tar.gz` - Source code
-```
+````
 
 ## Benefits of These Improvements
 
 1. **Version Validation**: Ensures that the version update process worked correctly
-2. **Release Testing**: Runs comprehensive tests before creating the release
-3. **Better Error Handling**: Fails early if version management has issues
-4. **Consistent Naming**: Proper capitalization for release names
+1. **Release Testing**: Runs comprehensive tests before creating the release
+1. **Better Error Handling**: Fails early if version management has issues
+1. **Consistent Naming**: Proper capitalization for release names
 
 ## How to Apply
 
 1. Edit `.github/workflows/release.yml`
-2. Find the `create-release` job
-3. Apply the changes shown above
-4. Commit and push the changes
+1. Find the `create-release` job
+1. Apply the changes shown above
+1. Commit and push the changes
 
 These improvements will make the release process more reliable and catch potential issues early in the release pipeline.

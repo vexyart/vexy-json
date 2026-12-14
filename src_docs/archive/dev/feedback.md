@@ -15,7 +15,9 @@ The [vexy_json web tool](tool.html) includes a built-in feedback system that mak
 ### How to Use the Feedback System
 
 1. **Click the feedback button** - Look for the floating feedback button in the bottom-right corner of the web tool
-2. **Choose feedback type** - Select from:
+
+1. **Choose feedback type** - Select from:
+
    - 🐛 Bug Report - Something isn't working correctly
    - ✨ Feature Request - Suggest new functionality
    - 🔧 Improvement Suggestion - Ideas for enhancements
@@ -23,9 +25,11 @@ The [vexy_json web tool](tool.html) includes a built-in feedback system that mak
    - ⚡ Performance Issue - Slow parsing or loading
    - 🎨 UI/UX Feedback - Interface improvements
 
-3. **Fill out the form** - Provide a clear subject and detailed description
-4. **Include context** - Optionally include browser/system information and current tool state
-5. **Submit** - The system will create a GitHub issue template for you
+1. **Fill out the form** - Provide a clear subject and detailed description
+
+1. **Include context** - Optionally include browser/system information and current tool state
+
+1. **Submit** - The system will create a GitHub issue template for you
 
 ### What Information is Collected
 
@@ -118,12 +122,12 @@ For security issues or private matters, you can contact the maintainer directly:
 ## 🔄 Feedback Process
 
 1. **Submission** - You submit feedback through any channel
-2. **Triage** - We review and categorize the feedback
-3. **Discussion** - We may ask follow-up questions
-4. **Implementation** - Valid issues/features are added to roadmap
-5. **Testing** - Changes are tested thoroughly
-6. **Release** - Improvements are released in new versions
-7. **Follow-up** - We'll let you know when your feedback is addressed
+1. **Triage** - We review and categorize the feedback
+1. **Discussion** - We may ask follow-up questions
+1. **Implementation** - Valid issues/features are added to roadmap
+1. **Testing** - Changes are tested thoroughly
+1. **Release** - Improvements are released in new versions
+1. **Follow-up** - We'll let you know when your feedback is addressed
 
 ## 🚀 Contributing
 
@@ -156,6 +160,6 @@ We aim to respond to feedback within:
 
 Response times may vary based on complexity and maintainer availability.
 
----
+______________________________________________________________________
 
 **Thank you for helping make vexy_json better!** Your feedback drives improvements and helps us build a tool that works well for everyone.

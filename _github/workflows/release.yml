@@ -1,5 +1,4 @@
 name: Release
-
 on:
   push:
     tags:
@@ -10,11 +9,9 @@ on:
         description: 'Version to release (e.g., 2.0.0)'
         required: true
         type: string
-
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
-
 jobs:
   create-release:
     name: Create Release
@@ -24,7 +21,6 @@ jobs:
       version: ${{ steps.get_version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Get version
         id: get_version
         run: |
@@ -34,7 +30,6 @@ jobs:
             VERSION=${GITHUB_REF#refs/tags/v}
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -44,7 +39,6 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - name: Create Release
         id: create_release
         uses: actions/create-release@v1
@@ -108,7 +102,6 @@ jobs:
             - **Linux**: `vexy_json-${{ steps.get_version.outputs.version }}-linux-aarch64.tar.gz` - ARM64 binary
             - **Windows**: `vexy_json-${{ steps.get_version.outputs.version }}-windows-x86_64.zip` - x86_64 binary
             - **Source**: `vexy_json-${{ steps.get_version.outputs.version }}.tar.gz` - Source code
-
   build-binaries:
     name: Build ${{ matrix.target }}
     needs: create-release
@@ -122,7 +115,6 @@ jobs:
           - os: macos-latest
             target: aarch64-apple-darwin
             name: macos-aarch64
-
           # Linux targets
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
@@ -130,16 +122,13 @@ jobs:
           - os: ubuntu-latest
             target: aarch64-unknown-linux-gnu
             name: linux-aarch64
-
           # Windows targets
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             name: windows-x86_64
-
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -149,23 +138,18 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-
       - uses: Swatinem/rust-cache@v2
-
       - name: Install cross-compilation tools
         if: matrix.target == 'aarch64-unknown-linux-gnu'
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-aarch64-linux-gnu
-
       - name: Build
         run: |
           cargo build --release --target ${{ matrix.target }} --bin vexy_json
-
       - name: Package Binary
         shell: bash
         run: |
@@ -175,7 +159,6 @@ jobs:
           else
             tar czf ../../../vexy_json-${{ needs.create-release.outputs.version }}-${{ matrix.name }}.tar.gz vexy_json
           fi
-
       - name: Upload Binary
         uses: actions/upload-release-asset@v1
         env:
@@ -185,14 +168,12 @@ jobs:
           asset_path: ./vexy_json-${{ needs.create-release.outputs.version }}-${{ matrix.name }}.${{ matrix.os == 'windows-latest' && 'zip' || 'tar.gz' }}
           asset_name: vexy_json-${{ needs.create-release.outputs.version }}-${{ matrix.name }}.${{ matrix.os == 'windows-latest' && 'zip' || 'tar.gz' }}
           asset_content_type: ${{ matrix.os == 'windows-latest' && 'application/zip' || 'application/gzip' }}
-
   build-macos-installer:
     name: Build macOS Installer
     needs: create-release
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -202,13 +183,10 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-apple-darwin,aarch64-apple-darwin
-
       - uses: Swatinem/rust-cache@v2
-
       - name: Build Universal Binary
         run: |
           cargo build --release --target x86_64-apple-darwin --bin vexy_json
@@ -217,15 +195,12 @@ jobs:
             target/x86_64-apple-darwin/release/vexy_json \
             target/aarch64-apple-darwin/release/vexy_json
           chmod +x vexy_json
-
       - name: Create macOS ZIP
         run: |
           zip -9 vexy_json-${{ needs.create-release.outputs.version }}-macos.zip vexy_json
-
       - name: Create macOS Installer
         run: |
           ./scripts/package-macos.sh ${{ needs.create-release.outputs.version }}
-
       - name: Upload macOS ZIP
         uses: actions/upload-release-asset@v1
         env:
@@ -235,7 +210,6 @@ jobs:
           asset_path: ./vexy_json-${{ needs.create-release.outputs.version }}-macos.zip
           asset_name: vexy_json-${{ needs.create-release.outputs.version }}-macos.zip
           asset_content_type: application/zip
-
       - name: Upload macOS DMG
         uses: actions/upload-release-asset@v1
         env:
@@ -245,14 +219,12 @@ jobs:
           asset_path: ./dist/vexy_json-${{ needs.create-release.outputs.version }}.dmg
           asset_name: vexy_json-${{ needs.create-release.outputs.version }}-macos.dmg
           asset_content_type: application/x-apple-diskimage
-
   build-wasm:
     name: Build WASM
     needs: create-release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -262,22 +234,17 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-
       - name: Install wasm-pack
         run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
-
       - name: Build WASM
         run: ./scripts/build-wasm.sh
-
       - name: Package WASM
         run: |
           cd crates/wasm
           tar czf ../../vexy_json-wasm-${{ needs.create-release.outputs.version }}.tar.gz pkg/
-
       - name: Upload WASM Package
         uses: actions/upload-release-asset@v1
         env:
@@ -287,14 +254,12 @@ jobs:
           asset_path: ./vexy_json-wasm-${{ needs.create-release.outputs.version }}.tar.gz
           asset_name: vexy_json-wasm-${{ needs.create-release.outputs.version }}.tar.gz
           asset_content_type: application/gzip
-
   publish-crates:
     name: Publish to crates.io
     needs: [create-release, build-binaries]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -304,9 +269,7 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - uses: dtolnay/rust-toolchain@stable
-
       - name: Publish crates
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
@@ -317,14 +280,12 @@ jobs:
           cargo publish -p vexy_json-cli
           sleep 30
           cargo publish -p vexy_json-wasm
-
   publish-npm:
     name: Publish to NPM
     needs: [create-release, build-wasm]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Update version numbers
         shell: bash
         run: |
@@ -334,45 +295,38 @@ jobs:
           fi
           # Update all version numbers to match git tag
           bash ./scripts/update-versions.sh
-
       - uses: actions/setup-node@v4
         with:
           node-version: '18'
           registry-url: 'https://registry.npmjs.org'
-
       - name: Build WASM
         run: |
           curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
           ./scripts/build-wasm.sh
-
       - name: Publish to NPM
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           cd crates/wasm/pkg
           npm publish
-
   update-homebrew:
     name: Update Homebrew Formula
     needs: [create-release, build-macos-installer]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Update Homebrew Formula
         env:
           HOMEBREW_GITHUB_TOKEN: ${{ secrets.HOMEBREW_GITHUB_TOKEN }}
         run: |
           # This would typically create a PR to homebrew-core
           echo "Homebrew formula update would go here"
-
   finalize-release:
     name: Finalize Release
     needs: [build-binaries, build-macos-installer, build-wasm, publish-crates]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Publish Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -7,12 +7,12 @@ This document describes the complete release process for Vexy JSON v2.0.0 and fu
 The Vexy JSON release process is fully automated using GitHub Actions. When you push a version tag (e.g., `v2.0.0`), the following happens automatically:
 
 1. **CI/CD Pipeline** runs all tests on multiple platforms
-2. **Release Workflow** creates binaries for all platforms
-3. **Installers** are built (macOS DMG with PKG)
-4. **WASM modules** are compiled and packaged
-5. **GitHub Release** is created with all artifacts
-6. **Publishing** to crates.io and npm
-7. **Documentation** is updated on GitHub Pages
+1. **Release Workflow** creates binaries for all platforms
+1. **Installers** are built (macOS DMG with PKG)
+1. **WASM modules** are compiled and packaged
+1. **GitHub Release** is created with all artifacts
+1. **Publishing** to crates.io and npm
+1. **Documentation** is updated on GitHub Pages
 
 ## Prerequisites
 
@@ -42,6 +42,7 @@ Run the pre-release check script:
 ```
 
 This validates:
+
 - Version numbers are consistent
 - Documentation is updated
 - GitHub Actions workflows exist
@@ -57,6 +58,7 @@ For a standard release, use the GitHub release script:
 ```
 
 This script will:
+
 - Run pre-release checks
 - Execute tests
 - Create and push the git tag
@@ -85,28 +87,31 @@ gh run watch
 You can also trigger a release from the GitHub Actions tab:
 
 1. Go to Actions → Release workflow
-2. Click "Run workflow"
-3. Enter the version (e.g., "2.0.0")
-4. Click "Run workflow"
+1. Click "Run workflow"
+1. Enter the version (e.g., "2.0.0")
+1. Click "Run workflow"
 
 ## Release Artifacts
 
 The automated release creates:
 
 ### Binaries
+
 - **macOS**: Universal binary (x86_64 + ARM64)
   - `vexy_json-2.0.0-macos.zip` - Standalone binary
   - `vexy_json-2.0.0-macos.dmg` - Installer with PKG
-- **Linux**: 
+- **Linux**:
   - `vexy_json-2.0.0-linux-x86_64.tar.gz` - x86_64 binary
   - `vexy_json-2.0.0-linux-aarch64.tar.gz` - ARM64 binary
 - **Windows**:
   - `vexy_json-2.0.0-windows-x86_64.zip` - x86_64 binary
 
 ### WASM Package
+
 - `vexy_json-wasm-2.0.0.tar.gz` - WebAssembly module with TypeScript bindings
 
 ### Source
+
 - Source code archives (automatically created by GitHub)
 
 ## Platform-Specific Details
@@ -114,6 +119,7 @@ The automated release creates:
 ### macOS Installer
 
 The macOS installer includes:
+
 - Universal binary supporting Intel and Apple Silicon
 - PKG installer that places `vexy_json` in `/usr/local/bin`
 - Code-signed DMG (requires Apple Developer certificate)
@@ -122,6 +128,7 @@ The macOS installer includes:
 ### Linux Packages
 
 Future releases will include:
+
 - `.deb` packages for Debian/Ubuntu
 - `.rpm` packages for Fedora/RHEL
 - AppImage for universal Linux support
@@ -129,6 +136,7 @@ Future releases will include:
 ### Windows Installer
 
 Future releases will include:
+
 - MSI installer with PATH configuration
 - Chocolatey package
 
@@ -137,22 +145,25 @@ Future releases will include:
 After the release is published:
 
 1. **Verify Installation Methods**:
+
    ```bash
    # Homebrew (macOS)
    brew update && brew install vexy_json
-   
+
    # Cargo
    cargo install vexy_json-cli
-   
+
    # npm (WASM)
    npm install vexy_json-wasm
    ```
 
-2. **Update Documentation**:
+1. **Update Documentation**:
+
    - The docs site auto-updates via GitHub Pages
    - Verify at: https://twardoch.github.io/vexy_json/
 
-3. **Announce Release**:
+1. **Announce Release**:
+
    - GitHub Discussions
    - Twitter/Social Media
    - Rust Forums
@@ -163,7 +174,7 @@ After the release is published:
 ### Release Workflow Fails
 
 1. Check GitHub Actions logs
-2. Common issues:
+1. Common issues:
    - Missing secrets (CARGO_REGISTRY_TOKEN, etc.)
    - Version already published
    - Test failures on specific platforms
@@ -185,9 +196,10 @@ git push origin v2.0.0
 ### Partial Release
 
 If some artifacts fail:
+
 1. Fix the issue
-2. Re-run failed jobs in GitHub Actions
-3. The release will update automatically
+1. Re-run failed jobs in GitHub Actions
+1. The release will update automatically
 
 ## Version Numbering
 
@@ -206,10 +218,11 @@ Vexy JSON follows Semantic Versioning:
 ## Security Releases
 
 For security fixes:
+
 1. Follow responsible disclosure
-2. Prepare fix in private
-3. Release with security advisory
-4. Backport to supported versions
+1. Prepare fix in private
+1. Release with security advisory
+1. Backport to supported versions
 
 ## Appendix: Local Testing
 
@@ -229,6 +242,7 @@ To test the release process locally:
 ## Support
 
 For release issues:
+
 - Open an issue on GitHub
 - Contact maintainers
 - Check GitHub Actions documentation

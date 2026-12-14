@@ -44,15 +44,23 @@ def advance_remote(repo: Path, checkout: Path) -> None:
         capture_output=True,
         text=True,
     ).stdout.strip()
-    subprocess.run(["git", "clone", "--branch", "main", remote, str(checkout)], check=True)
-    subprocess.run(["git", "-C", str(checkout), "config", "user.name", "Remote Racer"], check=True)
+    subprocess.run(
+        ["git", "clone", "--branch", "main", remote, str(checkout)], check=True
+    )
+    subprocess.run(
+        ["git", "-C", str(checkout), "config", "user.name", "Remote Racer"], check=True
+    )
     subprocess.run(
         ["git", "-C", str(checkout), "config", "user.email", "race@example.invalid"],
         check=True,
     )
-    (checkout / "remote-race.txt").write_text("remote advanced during release\n", encoding="utf-8")
+    (checkout / "remote-race.txt").write_text(
+        "remote advanced during release\n", encoding="utf-8"
+    )
     subprocess.run(["git", "-C", str(checkout), "add", "remote-race.txt"], check=True)
-    subprocess.run(["git", "-C", str(checkout), "commit", "-m", "remote race"], check=True)
+    subprocess.run(
+        ["git", "-C", str(checkout), "commit", "-m", "remote race"], check=True
+    )
     subprocess.run(["git", "-C", str(checkout), "push", "origin", "main"], check=True)
 
 
@@ -91,7 +99,9 @@ def make_venv(venv: Path) -> None:
     )
     binary.chmod(binary.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     activate = venv / "bin" / "activate"
-    activate.write_text("# fake activation file for workflow contract tests\n", encoding="utf-8")
+    activate.write_text(
+        "# fake activation file for workflow contract tests\n", encoding="utf-8"
+    )
 
 
 def main(argv: list[str]) -> int:

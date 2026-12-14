@@ -145,16 +145,16 @@ Option: `newline_as_comma`. CLI: `--no-newline-as-comma`.
 
 Besides standard JSON numbers, the lexer reads:
 
-| Input | Value | Notes |
-| --- | --- | --- |
-| `0x1F` | `31` | hexadecimal |
-| `0o17` | `15` | octal |
-| `0b101` | `5` | binary |
+| Input   | Value  | Notes                      |
+| ------- | ------ | -------------------------- |
+| `0x1F`  | `31`   | hexadecimal                |
+| `0o17`  | `15`   | octal                      |
+| `0b101` | `5`    | binary                     |
 | `1_000` | `1000` | underscores between digits |
-| `.5` | `0.5` | no leading zero |
-| `1.` | `1` | no digits after the point |
-| `+3` | `3` | explicit plus sign |
-| `-0x10` | `-16` | sign on a prefixed number |
+| `.5`    | `0.5`  | no leading zero            |
+| `1.`    | `1`    | no digits after the point  |
+| `+3`    | `3`    | explicit plus sign         |
+| `-0x10` | `-16`  | sign on a prefixed number  |
 
 Integers that fit in a signed 64-bit integer become `Number::Integer`; other
 numbers become `Number::Float`. `NaN` and `Infinity` are not numbers in Vexy

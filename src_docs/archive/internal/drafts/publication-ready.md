@@ -15,8 +15,8 @@ All preparation work is complete. The package is ready for immediate publication
 ## 🔑 Next Steps (User Action Required)
 
 1. **Get your crates.io API token** from https://crates.io/settings/tokens
-2. **Login to crates.io**: `cargo login <YOUR_API_TOKEN>`
-3. **Publish the package**: `cargo publish`
+1. **Login to crates.io**: `cargo login <YOUR_API_TOKEN>`
+1. **Publish the package**: `cargo publish`
 
 ## 📦 Package Details
 
@@ -40,11 +40,12 @@ All preparation work is complete. The package is ready for immediate publication
 ## 🎯 Post-Publication Tasks
 
 After successful publication, update:
+
 - Documentation links in README.md
 - Version references in web tool
 - Create release announcement
 - Tag the git repository
 
----
+______________________________________________________________________
 
 **Thread G2 Status**: Ready for final user authentication and publication step.

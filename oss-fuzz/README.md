@@ -14,9 +14,9 @@ This directory contains the configuration files for integrating Vexy JSON with O
 To set up OSS-Fuzz integration:
 
 1. Fork the [OSS-Fuzz repository](https://github.com/google/oss-fuzz)
-2. Create a new directory under `projects/vexy-json/`
-3. Copy the files from this directory to `projects/vexy-json/`
-4. Submit a pull request to the OSS-Fuzz repository
+1. Create a new directory under `projects/vexy-json/`
+1. Copy the files from this directory to `projects/vexy-json/`
+1. Submit a pull request to the OSS-Fuzz repository
 
 ## Testing Locally
 

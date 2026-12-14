@@ -15,18 +15,18 @@ Prerequisites: a Rust toolchain with Cargo.
 
 1. Add the crate to your project:
 
-    ```bash
-    cargo add vexy-json
-    ```
+   ```bash
+   cargo add vexy-json
+   ```
 
-    Or add it to `Cargo.toml` by hand:
+   Or add it to `Cargo.toml` by hand:
 
-    ```toml
-    [dependencies]
-    vexy-json = "1"
-    ```
+   ```toml
+   [dependencies]
+   vexy-json = "1"
+   ```
 
-2. Build the project with `cargo build`.
+1. Build the project with `cargo build`.
 
 The `vexy-json` crate re-exports the parser from `vexy-json-core`. Its default
 `serde` feature also pulls in `vexy-json-serde`. To build without it, turn off
@@ -39,14 +39,14 @@ vexy-json = { version = "1", default-features = false }
 
 The workspace publishes these crates to crates.io:
 
-| Crate | Contents |
-| --- | --- |
-| `vexy-json` | High-level crate that re-exports the parser API |
-| `vexy-json-core` | Lexer, parser, repair, streaming and transform modules |
-| `vexy-json-cli` | The `vexy-json` command-line program |
-| `vexy-json-serde` | `SerdeValue`, a Serde wrapper around `Value` |
-| `vexy-json-wasm` | WebAssembly bindings (built with `wasm-pack`) |
-| `vexy-json-c-api` | C ABI, built as a static and a dynamic library |
+| Crate             | Contents                                               |
+| ----------------- | ------------------------------------------------------ |
+| `vexy-json`       | High-level crate that re-exports the parser API        |
+| `vexy-json-core`  | Lexer, parser, repair, streaming and transform modules |
+| `vexy-json-cli`   | The `vexy-json` command-line program                   |
+| `vexy-json-serde` | `SerdeValue`, a Serde wrapper around `Value`           |
+| `vexy-json-wasm`  | WebAssembly bindings (built with `wasm-pack`)          |
+| `vexy-json-c-api` | C ABI, built as a static and a dynamic library         |
 
 ## Command-line tool
 
@@ -54,18 +54,18 @@ The workspace publishes these crates to crates.io:
 
 1. Install the CLI crate:
 
-    ```bash
-    cargo install vexy-json-cli
-    ```
+   ```bash
+   cargo install vexy-json-cli
+   ```
 
-2. Check the installation:
+1. Check the installation:
 
-    ```bash
-    vexy-json --version
-    ```
+   ```bash
+   vexy-json --version
+   ```
 
-    The command prints the program name and version, for example
-    `vexy_json 1.5.13`.
+   The command prints the program name and version, for example
+   `vexy_json 1.5.13`.
 
 ### From a GitHub release
 
@@ -126,22 +126,24 @@ The WebAssembly bindings are not published to npm. Use one of these sources:
 
 - **Release archive.** Each GitHub release has a
   `vexy-json-wasm-<version>.tar.gz` asset with the `wasm-pack` output (`pkg/`).
+
 - **Hosted copy.** The documentation site serves the current build at
   `https://vexy.dev/vexy-json/pkg/vexy_json_wasm.js`. The demo loads it from
   there.
+
 - **Build it yourself.** Prerequisites: Rust with the
   `wasm32-unknown-unknown` target and
   [`wasm-pack`](https://rustwasm.github.io/wasm-pack/).
 
-    1. Run the build script from the repository root:
+  1. Run the build script from the repository root:
 
-        ```bash
-        ./scripts/build-wasm.sh release
-        ```
+     ```bash
+     ./scripts/build-wasm.sh release
+     ```
 
-    2. Collect the output from `src_docs/md/pkg/`: `vexy_json_wasm.js`,
-       `vexy_json_wasm_bg.wasm`, the TypeScript declarations and
-       `package.json`.
+  1. Collect the output from `src_docs/md/pkg/`: `vexy_json_wasm.js`,
+     `vexy_json_wasm_bg.wasm`, the TypeScript declarations and
+     `package.json`.
 
 The build uses `wasm-pack build --target web`, so the module is an ES module
 with a default `init` export. See [JavaScript and WebAssembly](webassembly.md).
@@ -152,14 +154,14 @@ Prerequisites: a Rust toolchain and a C or C++ compiler.
 
 1. Build the library:
 
-    ```bash
-    cargo build --release -p vexy-json-c-api
-    ```
+   ```bash
+   cargo build --release -p vexy-json-c-api
+   ```
 
-    Cargo writes `libvexy_json_c_api.a` and the platform's dynamic library
-    (`libvexy_json_c_api.dylib`, `.so` or `.dll`) to `target/release/`.
+   Cargo writes `libvexy_json_c_api.a` and the platform's dynamic library
+   (`libvexy_json_c_api.dylib`, `.so` or `.dll`) to `target/release/`.
 
-2. Add `crates/c-api/include` to your include path. It holds `vexy_json.h`,
+1. Add `crates/c-api/include` to your include path. It holds `vexy_json.h`,
    which C and C++ code can include.
 
-3. Link against the library. See [C and C++](c-api.md) for an example.
+1. Link against the library. See [C and C++](c-api.md) for an example.

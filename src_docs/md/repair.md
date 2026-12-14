@@ -21,14 +21,14 @@ Take this truncated input:
 
 1. The normal parse fails because the input ends inside three open
    structures.
-2. The CLI scans the input from the start. It skips quoted strings (single or
+1. The CLI scans the input from the start. It skips quoted strings (single or
    double quotes, with `\` escapes) and comments, and keeps a stack of the
    `{` and `[` that are still open. Here the stack is `{`, `[`, `{`.
-3. It checks that closing is safe (see the list below).
-4. It appends the matching closers in reverse order: `}`, `]`, `}`.
-5. It parses the result again. If that parse fails, it reports an unsafe
+1. It checks that closing is safe (see the list below).
+1. It appends the matching closers in reverse order: `}`, `]`, `}`.
+1. It parses the result again. If that parse fails, it reports an unsafe
    repair and writes nothing.
-6. It writes the value and prints a warning to standard error:
+1. It writes the value and prints a warning to standard error:
 
 ```bash
 printf '{"a": [1, {"b": 2' | vexy-json -r -c
@@ -51,15 +51,15 @@ The exit status is `0`. With `--validate`, the CLI prints
 
 The CLI does not repair, and exits with status `1`, when:
 
-| Situation | Example input | Reason given |
-| --- | --- | --- |
-| Input ends inside a string | `{"a":"tru` | closing it would fabricate string contents |
-| Last token is incomplete | `[1, 2, tr` | the final token is incomplete |
-| Input ends after a comma or colon | `{"a":1,` | no complete value can be closed safely |
-| Input ends inside a comment | `[1, 2 // note` | closing would change the comment |
-| A closer does not match its opener | `[1, 2}` or `{"a": 1}}` | mismatched or unmatched closing delimiter |
-| Nothing is left open | `{"a": 1} x` | input did not end inside an open JSON structure |
-| Input ends inside a block comment | `[1, 2 /* x` | EOF occurred inside a block comment |
+| Situation                          | Example input           | Reason given                                    |
+| ---------------------------------- | ----------------------- | ----------------------------------------------- |
+| Input ends inside a string         | `{"a":"tru`             | closing it would fabricate string contents      |
+| Last token is incomplete           | `[1, 2, tr`             | the final token is incomplete                   |
+| Input ends after a comma or colon  | `{"a":1,`               | no complete value can be closed safely          |
+| Input ends inside a comment        | `[1, 2 // note`         | closing would change the comment                |
+| A closer does not match its opener | `[1, 2}` or `{"a": 1}}` | mismatched or unmatched closing delimiter       |
+| Nothing is left open               | `{"a": 1} x`            | input did not end inside an open JSON structure |
+| Input ends inside a block comment  | `[1, 2 /* x`            | EOF occurred inside a block comment             |
 
 The input is safe to close only when its last non-blank character is a
 bracket or brace, a quote that ends a string, the last digit of a complete
@@ -88,9 +88,9 @@ Cannot safely repair <stdin> at byte 9: EOF occurred inside a quoted string; clo
 tells you which one succeeded:
 
 1. **Fast tier.** `serde_json` parses the input as strict JSON.
-2. **Forgiving tier.** If that fails, the Vexy JSON parser runs with the given
+1. **Forgiving tier.** If that fails, the Vexy JSON parser runs with the given
    `ParserOptions`.
-3. **Repair tier.** If that fails and `enable_repair` is `true`, a bracket
+1. **Repair tier.** If that fails and `enable_repair` is `true`, a bracket
    repairer (`JsonRepairer`) balances brackets and the result is parsed again.
 
 ```rust
@@ -107,12 +107,12 @@ println!("{:?}", result.repairs.len()); // number of RepairAction records
 
 The function returns an `EnhancedParseResult<Value>` with four public fields:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `value` | `Value` | The parsed value; `Value::Null` when every tier failed |
-| `errors` | `Vec<Error>` | Empty on success |
-| `repairs` | `Vec<RepairAction>` | Repairs that were applied |
-| `parsing_tier` | `ParsingTier` | `Fast`, `Forgiving` or `Repair` |
+| Field          | Type                | Meaning                                                |
+| -------------- | ------------------- | ------------------------------------------------------ |
+| `value`        | `Value`             | The parsed value; `Value::Null` when every tier failed |
+| `errors`       | `Vec<Error>`        | Empty on success                                       |
+| `repairs`      | `Vec<RepairAction>` | Repairs that were applied                              |
+| `parsing_tier` | `ParsingTier`       | `Fast`, `Forgiving` or `Repair`                        |
 
 Each `RepairAction` has `action_type`, `position`, `original`, `replacement`
 and `description` fields. For `{"a": 1` the repairer records one action that

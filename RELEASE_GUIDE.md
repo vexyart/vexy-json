@@ -57,6 +57,7 @@ This guide covers the complete release process for Vexy JSON, including local de
 ### 1. Pre-Release Preparation
 
 #### Development Environment Setup
+
 ```bash
 # Install development tools
 ./scripts/dev-workflow.sh setup
@@ -66,6 +67,7 @@ This guide covers the complete release process for Vexy JSON, including local de
 ```
 
 #### Code Quality Checks
+
 ```bash
 # Format code and fix common issues
 ./scripts/dev-workflow.sh format
@@ -80,6 +82,7 @@ This guide covers the complete release process for Vexy JSON, including local de
 ### 2. Version Management
 
 #### Understanding Version Detection
+
 Vexy JSON uses git tags as the single source of truth for versioning:
 
 ```bash
@@ -91,6 +94,7 @@ Vexy JSON uses git tags as the single source of truth for versioning:
 ```
 
 #### Version Formats
+
 - **Release versions**: `v2.0.8` (creates version `2.0.8`)
 - **Development versions**: `2.0.8-dev` (between releases)
 - **Pre-release versions**: `v2.0.8-beta` (creates version `2.0.8-beta`)
@@ -98,6 +102,7 @@ Vexy JSON uses git tags as the single source of truth for versioning:
 ### 3. Testing and Validation
 
 #### Comprehensive Testing
+
 ```bash
 # Run all tests including validation
 ./build.sh
@@ -113,6 +118,7 @@ Vexy JSON uses git tags as the single source of truth for versioning:
 ```
 
 #### Test Categories
+
 - **Unit Tests**: `cargo test --workspace`
 - **Integration Tests**: Examples and real-world scenarios
 - **Documentation Tests**: `cargo test --doc`
@@ -122,6 +128,7 @@ Vexy JSON uses git tags as the single source of truth for versioning:
 ### 4. Release Creation
 
 #### Automated Release (Recommended)
+
 ```bash
 # Create and push release tag
 git tag v2.0.8
@@ -138,6 +145,7 @@ git push origin v2.0.8
 ```
 
 #### Manual Release Process
+
 ```bash
 # Complete release with all artifacts
 ./scripts/release.sh --version 2.0.8
@@ -154,25 +162,29 @@ git push origin v2.0.8
 #### GitHub Actions Workflows
 
 1. **CI Workflow** (`.github/workflows/ci.yml`)
+
    - Triggered on push/PR to main
    - Runs tests on multiple platforms
    - Validates code format and linting
    - Builds examples and documentation
 
-2. **Release Workflow** (`.github/workflows/release.yml`)
+1. **Release Workflow** (`.github/workflows/release.yml`)
+
    - Triggered on git tag push (`v*`)
    - Updates version numbers automatically
    - Builds multiplatform binaries
    - Creates GitHub release
    - Publishes to package registries
 
-3. **Additional Workflows**
+1. **Additional Workflows**
+
    - WASM builds
    - Security audits
    - Documentation deployment
    - Benchmark tracking
 
 #### Monitoring Releases
+
 ```bash
 # Check GitHub Actions status
 # Visit: https://github.com/vexyart/vexy-json/actions
@@ -187,17 +199,20 @@ gh run list --workflow=release.yml
 ### Available Commands
 
 #### Build Commands
+
 - `./build.sh` - Complete build with all tests
 - `./build.sh debug` - Debug build with basic tests
 - `./build.sh release` - Release build with comprehensive testing
 - `./build.sh clean` - Clean all build artifacts
 
 #### Test Commands
+
 - `./build.sh test` - Run comprehensive test suite
 - `./build.sh test-version` - Test version management system
 - `./build.sh validate` - Validate project setup
 
 #### Utility Commands
+
 - `./build.sh version` - Show version information
 - `./build.sh help` - Show usage information
 - `./build.sh wasm` - Build WebAssembly module
@@ -206,16 +221,19 @@ gh run list --workflow=release.yml
 ### Development Workflow Commands
 
 #### Setup and Maintenance
+
 - `./scripts/dev-workflow.sh setup` - Set up development environment
 - `./scripts/dev-workflow.sh status` - Show project status
 - `./scripts/dev-workflow.sh clean-tags` - Remove test tags
 
 #### Code Quality
+
 - `./scripts/dev-workflow.sh check` - Quick development checks
 - `./scripts/dev-workflow.sh format` - Format code
 - `./scripts/dev-workflow.sh pre-commit` - Pre-commit validation
 
 #### Version Management
+
 - `./scripts/dev-workflow.sh bump-version` - Create test version
 - `./scripts/get-version.sh` - Get current version
 - `./scripts/update-versions.sh` - Update all version files
@@ -225,17 +243,20 @@ gh run list --workflow=release.yml
 ### How It Works
 
 1. **Version Detection**: `./scripts/get-version.sh`
+
    - Checks for exact git tag on current commit
    - Falls back to most recent tag with `-dev` suffix
    - Uses Cargo.toml version as last resort
 
-2. **Version Propagation**: `./scripts/update-versions.sh`
+1. **Version Propagation**: `./scripts/update-versions.sh`
+
    - Updates all Cargo.toml files
    - Updates Python package configurations
    - Updates JavaScript/WASM packages
    - Updates Homebrew formula (releases only)
 
-3. **Build-time Injection**: Each crate's `build.rs`
+1. **Build-time Injection**: Each crate's `build.rs`
+
    - Detects version from git at compile time
    - Sets environment variables for runtime use
    - Fallback to Cargo.toml if git unavailable
@@ -255,17 +276,20 @@ The system includes comprehensive validation:
 ## Release Artifacts
 
 ### Binary Distributions
+
 - **macOS**: Universal binary (x86_64 + ARM64) with installer
 - **Linux**: Static binaries for x86_64 and ARM64
 - **Windows**: x86_64 executable with installer
 
 ### Package Registries
+
 - **Rust**: crates.io (multiple crates)
 - **JavaScript**: NPM (WASM package)
 - **macOS**: Homebrew formula
 - **Python**: PyPI Trusted Publishing (OIDC) through `pypi-upload.yml`, environment `pypi`
 
 ### Documentation
+
 - **API Documentation**: Generated with rustdoc
 - **User Guide**: Comprehensive documentation site
 - **Examples**: Runnable code examples
@@ -275,6 +299,7 @@ The system includes comprehensive validation:
 ### Common Issues
 
 #### Version Not Updating
+
 ```bash
 # Check git status
 git status
@@ -287,6 +312,7 @@ git status
 ```
 
 #### Build Failures
+
 ```bash
 # Clean and rebuild
 ./build.sh clean
@@ -300,6 +326,7 @@ git status
 ```
 
 #### CI/CD Issues
+
 ```bash
 # Check GitHub Actions logs
 gh run list --workflow=release.yml
@@ -310,6 +337,7 @@ gh run view <run-id>
 ```
 
 ### Development Environment Issues
+
 ```bash
 # Reset development environment
 ./scripts/dev-workflow.sh setup
@@ -324,37 +352,43 @@ gh run view <run-id>
 ## Best Practices
 
 ### Version Management
+
 1. Always use semantic versioning (X.Y.Z)
-2. Tag releases with `v` prefix (`v2.0.8`)
-3. Don't manually edit version numbers
-4. Test locally before pushing tags
+1. Tag releases with `v` prefix (`v2.0.8`)
+1. Don't manually edit version numbers
+1. Test locally before pushing tags
 
 ### Development Workflow
+
 1. Use pre-commit hooks for code quality
-2. Run comprehensive tests before releases
-3. Validate version management system regularly
-4. Keep development environment up to date
+1. Run comprehensive tests before releases
+1. Validate version management system regularly
+1. Keep development environment up to date
 
 ### Release Process
+
 1. Always run dry-run before actual release
-2. Monitor CI/CD pipeline after tag push
-3. Verify artifacts are correctly built
-4. Test installations from various sources
+1. Monitor CI/CD pipeline after tag push
+1. Verify artifacts are correctly built
+1. Test installations from various sources
 
 ## Resources
 
 ### Documentation
+
 - [VERSIONING.md](VERSIONING.md) - Detailed version management
 - [CHANGELOG.md](CHANGELOG.md) - Release history
 - [README.md](README.md) - Project overview
 
 ### Scripts
+
 - `./build.sh` - Main build system
 - `./scripts/release.sh` - Release automation
 - `./scripts/dev-workflow.sh` - Development helpers
 - `./scripts/test-version-system.sh` - Version system tests
 
 ### GitHub
+
 - [Actions](https://github.com/vexyart/vexy-json/actions) - CI/CD status
 - [Releases](https://github.com/vexyart/vexy-json/releases) - Release history
 - [Issues](https://github.com/vexyart/vexy-json/issues) - Bug reports and features

@@ -58,15 +58,15 @@ kept.
 
 ### Reading values
 
-| Method | Returns |
-| --- | --- |
-| `is_null()`, `is_bool()`, `is_number()`, `is_string()`, `is_array()`, `is_object()` | `bool` |
-| `as_bool()` | `Option<bool>` |
-| `as_i64()` | `Option<i64>` |
-| `as_f64()` | `Option<f64>` |
-| `as_str()` | `Option<&str>` |
-| `as_array()` | `Option<&Vec<Value>>` |
-| `as_object()` | `Option<&FxHashMap<String, Value>>` |
+| Method                                                                              | Returns                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------- |
+| `is_null()`, `is_bool()`, `is_number()`, `is_string()`, `is_array()`, `is_object()` | `bool`                              |
+| `as_bool()`                                                                         | `Option<bool>`                      |
+| `as_i64()`                                                                          | `Option<i64>`                       |
+| `as_f64()`                                                                          | `Option<f64>`                       |
+| `as_str()`                                                                          | `Option<&str>`                      |
+| `as_array()`                                                                        | `Option<&Vec<Value>>`               |
+| `as_object()`                                                                       | `Option<&FxHashMap<String, Value>>` |
 
 `Value` implements `Index<&str>` and `Index<usize>`. Indexing never panics: a
 missing key, an index out of range or indexing the wrong type returns
@@ -120,22 +120,22 @@ With the core crate's `serde` feature, `ParserOptions` also implements
 `vexy_json::Error` (also exported as `ParseError`) is an enum built with
 `thiserror`. Its `Display` text includes a byte position:
 
-| Variant | Message |
-| --- | --- |
-| `UnexpectedChar(char, usize)` | `Unexpected character 'x' at position N` |
-| `UnexpectedEof(usize)` | `Unexpected end of input at position N` |
-| `InvalidNumber(usize)` | `Invalid number format at position N` |
-| `InvalidEscape(usize)` | `Invalid string escape sequence at position N` |
-| `InvalidUnicode(usize)` | `Invalid Unicode escape at position N` |
-| `UnterminatedString(usize)` | `Unterminated string starting at position N` |
-| `TrailingComma(usize)` | `Trailing comma at position N` |
-| `Expected { expected, found, position }` | `Expected X but found Y at position N` |
-| `DepthLimitExceeded(usize)` | `Depth limit exceeded at position N` |
-| `Custom(String)` | `Custom error: …` |
-| `RepairFailed(String)` | `JSON repair failed: …` |
-| `BracketMismatch(usize, char, char)` | `Bracket mismatch at position N: expected X, found Y` |
-| `UnbalancedBrackets(usize, usize)` | `Unbalanced brackets: N extra opening, M extra closing` |
-| `MaxRepairsExceeded(usize)` | `Maximum repair attempts exceeded (N)` |
+| Variant                                  | Message                                                 |
+| ---------------------------------------- | ------------------------------------------------------- |
+| `UnexpectedChar(char, usize)`            | `Unexpected character 'x' at position N`                |
+| `UnexpectedEof(usize)`                   | `Unexpected end of input at position N`                 |
+| `InvalidNumber(usize)`                   | `Invalid number format at position N`                   |
+| `InvalidEscape(usize)`                   | `Invalid string escape sequence at position N`          |
+| `InvalidUnicode(usize)`                  | `Invalid Unicode escape at position N`                  |
+| `UnterminatedString(usize)`              | `Unterminated string starting at position N`            |
+| `TrailingComma(usize)`                   | `Trailing comma at position N`                          |
+| `Expected { expected, found, position }` | `Expected X but found Y at position N`                  |
+| `DepthLimitExceeded(usize)`              | `Depth limit exceeded at position N`                    |
+| `Custom(String)`                         | `Custom error: …`                                       |
+| `RepairFailed(String)`                   | `JSON repair failed: …`                                 |
+| `BracketMismatch(usize, char, char)`     | `Bracket mismatch at position N: expected X, found Y`   |
+| `UnbalancedBrackets(usize, usize)`       | `Unbalanced brackets: N extra opening, M extra closing` |
+| `MaxRepairsExceeded(usize)`              | `Maximum repair attempts exceeded (N)`                  |
 
 Positions are zero-based byte offsets into the input string. `Span` (start
 and end byte offsets) is exported for code that works with tokens.

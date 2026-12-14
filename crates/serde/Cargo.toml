@@ -8,9 +8,9 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/vexyart/vexy-json"
 homepage = "https://github.com/vexyart/vexy-json"
 readme = "../../README.md"
-keywords = [ "json", "serde", "parser", "forgiving" ]
-categories = [ "parsing", "encoding" ]
-publish = [ "crates-io" ]
+keywords = ["json", "serde", "parser", "forgiving"]
+categories = ["parsing", "encoding"]
+publish = ["crates-io"]
 
 
 [lib]
@@ -20,13 +20,13 @@ path = "src/lib.rs"
 [dependencies.vexy-json-core]
 path = "../core"
 version = "=1.5.14"
-features = [ "serde" ]
+features = ["serde"]
 
 
 [dependencies.serde]
 version = "1.0"
-features = [ "derive" ]
+features = ["derive"]
 
 
 [features]
-serde = [ ]
+serde = []

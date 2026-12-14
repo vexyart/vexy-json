@@ -29,8 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Release
 
 - Python distributions use PyPI Trusted Publishing through `pypi-upload.yml` (`cdfd7fd`). The owner must configure the `vexy-json` PyPI project to trust `vexyart/vexy-json`, workflow `pypi-upload.yml`, environment `pypi`.
+
 - Changed the Python distribution metadata name from `vexy_json` to
   `vexy-json`, while preserving `vexy_json` as the import module.
+
 - Expanded the public documentation, enriched Python package metadata, made
   `https://vexy.dev/vexy-json/` canonical, and added a strict MkDocs render to
   the canonical build and publication gates.
@@ -39,14 +41,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   script, Rust source, examples, tests, and benchmarks. This removes generated
   documentation, old installers, release archives, and other repository
   artifacts from crates.io uploads.
+
 - Replaced the stale documentation-site README with project installation,
   usage, development, and interrupted-release guidance.
+
 - Made `install.sh` build for the selected system interpreter and install the
   Python wheel with `uv pip install --system --reinstall`, while retaining an
   isolated smoke test of the exact artifact.
+
 - Bound the installer build and system install to the same interpreter returned
   by `uv python find --system --no-managed-python`, preventing CPython wheel ABI
   mismatches and avoiding mutation of uv-managed Python installations.
+
 - Disabled Cargo HTTP multiplexing for irreversible registry uploads after the
   v1.5.11 root upload repeatedly failed in the HTTP/2 framing layer.
 
@@ -73,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.6] - 2025-07-13
 
 ### 🔧 Fixed
+
 - **Code Quality Improvements** - Enhanced maintainability and clarity
   - Added `#[allow(dead_code)]` attributes to suppress warnings in benchmarks and memory tests
   - Refactored parser function types in comparison examples for better clarity
@@ -86,18 +93,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated version management across all crates to 1.5.6
   - Improved WASM compilation and packaging
 
-### 🚀 Added  
+### 🚀 Added
+
 - **Memory Pool Optimization v3** - Enhanced memory management capabilities
 - **Advanced Error Recovery** - Pattern-based recovery system improvements
 - **Streaming Buffer Enhancements** - Improved buffered parsing performance
 - **C API Safety Documentation** - Comprehensive safety documentation for all unsafe functions
 
 ### 📝 Documentation
+
 - **MkDocs Integration** - Automated documentation build system
 - **Internal Planning** - Enhanced project planning and work tracking documents
 - **API Documentation** - Updated Python, Rust, and WASM API documentation
 
 ### 🔧 Performance
+
 - **WASM Optimizations** - Reduced bundle size and improved performance
 - **Memory Efficiency** - Enhanced memory pool usage patterns
 - **Parser Optimizations** - Improved parsing speed for complex JSON structures
@@ -105,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.3] - 2025-07-13
 
 ### 🔧 Fixed
+
 - **All Unit Tests Pass** - All tests now passing successfully
   - Fixed error recovery v2 bracket matching tests
   - Fixed lazy parser array and object parsing tests
@@ -122,18 +133,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Version Updates** - Updated version to 1.5.3 across all crates
 
 ### 📝 Notes
+
 - This release focuses on stability and fixing all critical issues identified in the v1.5.2 release
 - All 200 tests are now passing successfully
 
 ## Historical unreleased development notes
 
 ### 🚀 Added
+
 - Completed migration from ZZSON to Vexy JSON project name
   - All code references updated to new naming conventions
   - Documentation fully migrated to Vexy JSON branding
   - Build scripts and configuration files updated
 
 ### 🔧 Fixed (v2.3.2 - Completed Critical Build Fixes)
+
 - **Build Script Improvements** - Rewrote `./build.sh` with modular commands (llms, clean, debug, release, install, wasm, help)
 - **Clippy Linter Errors** - Fixed all blocking clippy errors:
   - Fixed uninlined-format-args errors in all build.rs files
@@ -144,9 +158,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rustfmt Formatting** - Applied formatting fixes across entire codebase
 
 ### 🔧 Fixed (v2.3.3 - In Progress)
+
 - **Critical Clippy Errors** - Fixed all blocking compilation errors:
   - Fixed while-let-on-iterator warning in parallel.rs
-  - Fixed uninlined-format-args errors 
+  - Fixed uninlined-format-args errors
   - Implemented Default trait to fix should_implement_trait warning
   - Added type aliases to fix type-complexity warnings
   - Fixed unused mut warning
@@ -155,16 +170,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Partial jsonic Cleanup** - Reduced jsonic references but ~1800 remain across 41 files
 
 ### 🔧 Fixed (v2.3.3)
+
 - **Build Deliverables** - Created comprehensive build-deliverables.sh script for all platforms
 - **Clippy Warnings** - Applied cargo clippy --fix to reduce warnings significantly
 - **Naming Unification Plan** - Created detailed naming standards documentation
 
 ### 🔧 TODO (v2.3.3)
+
 - Complete jsonic references removal from remaining files (~1800 references)
 - Implement naming unification changes per docs/naming-unification-plan.md
 - Test and verify all build deliverables on target platforms
 
 ### 🚀 Added (v2.3.4)
+
 - **Documentation System Migration** - Successfully migrated from Jekyll to MkDocs Material
   - Moved documentation from `/docs` to `/docs-src` preserving git history
   - Removed all Jekyll-specific files and configuration
@@ -176,6 +194,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added .nojekyll file to bypass GitHub Pages Jekyll processing
 
 ### 🔧 Fixed (v2.3.4)
+
 - **Build Configuration** - Commented out missing comprehensive_comparison benchmark in Cargo.toml
 - **jsonic References Cleanup** - Removed all remaining jsonic references from codebase
   - Deleted comprehensive_comparison.rs benchmark that depended on jsonic binary
@@ -188,7 +207,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Successfully generates macOS DMG and Linux tarball deliverables
 - **Logos 0.13+ Compatibility** - Fixed breaking changes
   - Removed deprecated #[error] attribute from Token enum
-  - Fixed Result<Token, ()> type handling in logos_lexer.rs
+  - Fixed Result\<Token, ()> type handling in logos_lexer.rs
 - **Clippy Warnings** - Applied automatic fixes
   - Fixed all uninlined-format-args warnings using cargo clippy --fix
   - Significantly reduced overall warning count
@@ -196,6 +215,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🔧 Fixed
 
 #### Post-Migration Cleanup (v2.3.1)
+
 - Fixed C API header struct naming mismatch: `vexy_json_parser_options` → `VexyJsonParserOptions`
 - Fixed Python test file naming inconsistencies: `VexyJSONParser` → `VexyJsonParser`
 - Added missing struct fields to enable compilation:
@@ -214,6 +234,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed parser to handle `"a:#comment"` → `{a: null}`
 
 #### Parser Fixes
+
 - Fixed number parsing to support positive sign prefix (e.g., `+1`, `+1.0`, `+.1`)
 - Fixed number parsing to support leading decimal point (e.g., `.1`, `-.1`, `+.1`)
 - Fixed trailing decimal point handling to parse as integers (e.g., `1.` → Integer(1))
@@ -223,6 +244,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed number parsing consistency between implicit top-level and regular parsing
 
 #### Test Suite Fixes
+
 - Fixed test: `advanced_comments::test_nested_multiline_comments` - Resolved parser position error
 - Fixed test: `value_edge_cases::test_boundary_numbers` - Corrected Float/Integer type handling for large numbers
 - Fixed test: `value_edge_cases::test_special_float_values` - Fixed 0.0 and -0 parsing
@@ -232,6 +254,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed test: `test_numbers` in compat tests - Added support for `+` prefix and leading decimal
 
 #### Code Quality
+
 - Fixed 48 compilation warnings including:
   - Removed unused imports and variables
   - Fixed unnecessary namespace qualifications
@@ -239,6 +262,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed unreachable patterns
 
 ### 🚀 Added
+
 - Created `vexify.py` tool for renaming project from vexy_json to vexy_json
   - Intelligent handling of different contexts (filenames, code, documentation)
   - Support for compound words (e.g., VexyJSONConfig → VexyJSONConfig)
@@ -252,6 +276,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This release builds upon v2.0.0 with additional stability improvements and bug fixes.
 
 ### 🔧 Fixed
+
 - Enhanced release script to support semantic versioning workflow
   - Now accepts version as first parameter (e.g., `./release.sh 2.2.0`)
   - Automatically creates git tags with 'v' prefix (e.g., `v2.2.0`)
@@ -273,6 +298,7 @@ This release builds upon v2.0.0 with additional stability improvements and bug f
 - Removed invalid `#[cfg(feature = "serde")]` from CLI
 
 ### 📚 Documentation
+
 - Added comprehensive rustdoc comments to all public APIs
 - Documented all public structs, enums, functions, and constants
 - Added documentation for error recovery strategies with field descriptions
@@ -281,6 +307,7 @@ This release builds upon v2.0.0 with additional stability improvements and bug f
 - Created RELEASE_CHECKLIST.md with detailed release process guide
 
 ### 🎯 Release Notes
+
 - Successfully created GitHub release v2.2.0 using automated release script
 - All release steps performed automatically by `./release.sh`:
   - Version updates across all files
@@ -301,6 +328,7 @@ This release represents a major architectural and performance milestone for Vexy
 ### ✅ Added
 
 #### Performance & Optimization
+
 - **SIMD-Accelerated Parsing** - 2-3x performance improvement for large files
 - **Memory Pool V3** - 80% reduction in allocations with typed arenas
 - **Parallel Processing** - Intelligent chunked processing for gigabyte-sized JSON files
@@ -309,18 +337,21 @@ This release represents a major architectural and performance milestone for Vexy
 - **Performance Quick Wins** - LTO, FxHashMap, inline hints implemented
 
 #### Architecture & Extensibility
+
 - **Streaming Parser V2** - Event-driven API for processing massive files
 - **Plugin System** - Extensible architecture with ParserPlugin trait
 - **Modular Architecture** - Clean separation with JsonLexer traits
 - **AST Builder & Visitor** - Comprehensive AST manipulation capabilities
 
 #### Quality & Reliability
+
 - **Error Recovery V2** - ML-based pattern recognition with actionable suggestions
 - **Comprehensive Fuzzing** - 4 specialized targets with extensive coverage
 - **Enhanced Error Messages** - Context-aware suggestions and recovery strategies
 - **Type-Safe Error Handling** - Comprehensive error taxonomy with structured codes
 
 #### New APIs
+
 - `parse_parallel_chunked()` for parallel processing of large files
 - `StreamingParser` for memory-efficient processing of gigabyte files
 - `ParserPlugin` trait and `PluginRegistry` for extensible parsing
@@ -330,12 +361,14 @@ This release represents a major architectural and performance milestone for Vexy
 ### 🔄 Changed
 
 #### Breaking Changes
+
 - Error types have been restructured for better error handling
 - Some internal APIs have changed (public API remains stable)
 - Memory pool behavior may affect custom allocators
 - Minimum Rust version updated to support new features
 
 #### Performance Improvements
+
 - **2-3x faster** string scanning with SIMD optimization
 - **80% reduction** in allocations for typical workloads
 - **Parallel processing** for files > 1MB with intelligent boundary detection
@@ -353,6 +386,7 @@ This release represents a major architectural and performance milestone for Vexy
 ### 🔄 Migration Guide
 
 #### From v1.x to v2.0
+
 - Core parsing API remains compatible
 - New streaming and parallel APIs are additive
 - Plugin system is entirely new (opt-in)
@@ -361,18 +395,21 @@ This release represents a major architectural and performance milestone for Vexy
 #### Examples
 
 **Old (v1.x):**
+
 ```rust
 use vexy_json::parse;
 let value = parse(json_string)?;
 ```
 
 **New (v2.0) - Still Compatible:**
+
 ```rust
 use vexy_json::parse;
 let value = parse(json_string)?; // Still works!
 ```
 
 **New (v2.0) - Enhanced Features:**
+
 ```rust
 use vexy_json::{parse_with_options, ParserOptions};
 use vexy_json::streaming::StreamingParser;
@@ -400,42 +437,50 @@ let result = parse_parallel_chunked(large_json_input, config)?;
 ## [1.5.27] - 2024-12-XX
 
 ### Fixed
+
 - Minor edge cases in ASCII escape validation
 - Number format parsing improvements
 
 ### Added
+
 - Extended number format support improvements
 
 ## [1.5.26] - 2024-12-XX
 
 ### Added
+
 - Enhanced error reporting
 - Additional test coverage
 
 ### Fixed
+
 - Comment parsing edge cases
 
 ## [1.5.25] - 2024-12-XX
 
 ### Added
+
 - Performance optimizations
 - Improved error messages
 
 ## [1.5.24] - 2024-12-XX
 
 ### Fixed
+
 - String parsing improvements
 - Memory usage optimizations
 
 ## [1.5.23] - 2024-12-XX
 
 ### Added
+
 - Basic forgiving JSON parsing
 - CLI tool implementation
 - WebAssembly bindings
 - Comprehensive test suite
 
 ### Core Features
+
 - Single and double quoted strings
 - Unquoted object keys
 - Trailing commas in arrays and objects
@@ -447,27 +492,29 @@ let result = parse_parallel_chunked(large_json_input, config)?;
 ## Historical unreleased plans
 
 ### Planned for v2.1
+
 - **Plugin implementations** - Schema validation, datetime parsing
 - **Additional parsers** - Recursive descent, iterative parsers
 
 ### Planned for v2.2
+
 - **Enhanced CLI features** - Interactive mode, advanced operations
 - **Language binding optimizations** - Python/WASM improvements
 
----
+______________________________________________________________________
 
 ### Release Links
-
-[2.0.0]: https://github.com/vexyart/vexy-json/compare/v1.5.27...v2.0.0
-[1.5.27]: https://github.com/vexyart/vexy-json/compare/v1.5.26...v1.5.27
-[1.5.26]: https://github.com/vexyart/vexy-json/compare/v1.5.25...v1.5.26
-[1.5.25]: https://github.com/vexyart/vexy-json/compare/v1.5.24...v1.5.25
-[1.5.24]: https://github.com/vexyart/vexy-json/compare/v1.5.23...v1.5.24
-[1.5.23]: https://github.com/vexyart/vexy-json/releases/tag/v1.5.23
-[Unreleased]: https://github.com/vexyart/vexy-json/compare/v2.0.0...HEAD
 
 ## 2026-10-18: documentation plugins
 
 - Use MaterialX search, inherited metadata and a topic index; keep ordered navigation in awesome-nav.
 - The documentation wrapper installs the plugins required by this site.
 - Strict documentation build and rendered output checks passed.
+
+[1.5.23]: https://github.com/vexyart/vexy-json/releases/tag/v1.5.23
+[1.5.24]: https://github.com/vexyart/vexy-json/compare/v1.5.23...v1.5.24
+[1.5.25]: https://github.com/vexyart/vexy-json/compare/v1.5.24...v1.5.25
+[1.5.26]: https://github.com/vexyart/vexy-json/compare/v1.5.25...v1.5.26
+[1.5.27]: https://github.com/vexyart/vexy-json/compare/v1.5.26...v1.5.27
+[2.0.0]: https://github.com/vexyart/vexy-json/compare/v1.5.27...v2.0.0
+[unreleased]: https://github.com/vexyart/vexy-json/compare/v2.0.0...HEAD

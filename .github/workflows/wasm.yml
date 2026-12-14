@@ -5,10 +5,8 @@ on:
   push:
     tags:
       - 'v*'
-
 env:
   CARGO_TERM_COLOR: always
-
 jobs:
   validate-release:
     name: Validate release tag and manifests
@@ -17,7 +15,6 @@ jobs:
       version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Validate immutable release inputs
         id: release
         shell: bash
@@ -31,28 +28,22 @@ jobs:
           VERSION="${TAG#v}"
           python3 scripts/release-manifests.py check "$VERSION"
           printf 'version=%s\n' "$VERSION" >>"$GITHUB_OUTPUT"
-
   build-wasm:
     needs: validate-release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-      
       - name: Install wasm-pack
         run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      
       - name: Build WASM package
         run: wasm-pack build --target web --out-dir pkg --scope twardoch crates/wasm
-
       - name: Complete and verify npm package
         env:
           EXPECTED_VERSION: ${{ needs.validate-release.outputs.version }}
@@ -63,32 +54,27 @@ jobs:
           node crates/wasm/test.mjs
           cd crates/wasm/pkg
           npm pack --dry-run
-      
       - name: Upload WASM artifacts
         uses: actions/upload-artifact@v4
         with:
           name: wasm-package
           path: crates/wasm/pkg/
-  
   publish-npm:
     needs: build-wasm
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/checkout@v4
-      
       - name: Download WASM artifacts
         uses: actions/download-artifact@v4
         with:
           name: wasm-package
           path: crates/wasm/pkg/
-      
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
-      
       - name: Publish to npm
         run: |
           cd crates/wasm/pkg

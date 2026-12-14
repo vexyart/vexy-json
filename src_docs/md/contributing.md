@@ -29,16 +29,16 @@ It performs these steps in order and stops at the first failure:
 
 1. Checks that `git`, `cargo`, `rustc`, `uv`, `uvx` and `python3` are present
    and that the expected project files exist.
-2. Runs `scripts/release-manifests.py check` to confirm that all manifests
+1. Runs `scripts/release-manifests.py check` to confirm that all manifests
    carry the same version.
-3. Runs `cargo fmt --check` and `cargo clippy -D warnings` on the CLI crate.
-4. Builds and tests the workspace (except the Python crate), including
+1. Runs `cargo fmt --check` and `cargo clippy -D warnings` on the CLI crate.
+1. Builds and tests the workspace (except the Python crate), including
    doctests and examples.
-5. Builds the Python wheel with `uv build`, installs it in a temporary virtual
+1. Builds the Python wheel with `uv build`, installs it in a temporary virtual
    environment, runs `crates/python/tests` with pytest and a smoke test that
    compares `vexy_json.__version__` with the workspace version.
-6. Builds this documentation site in strict mode into a temporary directory.
-7. Fails if the build changed any tracked or untracked file in the checkout.
+1. Builds this documentation site in strict mode into a temporary directory.
+1. Fails if the build changed any tracked or untracked file in the checkout.
 
 The output is also written to `build.log.txt`. The last line is
 `BUILD SUCCESS: …` or `BUILD FAILURE: …`.
@@ -51,23 +51,24 @@ site in `docs/` with fly-january 0.4.0 or later (remote theme assets) and unbran
 
 1. Edit or add a page in `src_docs/md/`. Add new pages to the `nav` list in
    `src_docs/md/.nav.yml`.
-2. Preview the site:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+1. Preview the site:
 
-    The preview runs at `http://127.0.0.1:8000` and reloads on save.
+   ```bash
+   src_docs/build.sh serve
+   ```
 
-3. Build the site:
+   The preview runs at `http://127.0.0.1:8000` and reloads on save.
 
-    ```bash
-    ./build.sh docs
-    ```
+1. Build the site:
 
-    This runs `src_docs/build.sh`, which builds in strict mode: any warning,
-    such as a broken link between pages, fails the build. The result replaces
-    the contents of `docs/`.
+   ```bash
+   ./build.sh docs
+   ```
+
+   This runs `src_docs/build.sh`, which builds in strict mode: any warning,
+   such as a broken link between pages, fails the build. The result replaces
+   the contents of `docs/`.
 
 Do not edit files in `docs/` by hand; the next build overwrites them. The
 `.github/workflows/docs.yml` workflow rebuilds `docs/` on every push to `main`
@@ -83,18 +84,19 @@ To rebuild the bundle after changing `crates/core` or `crates/wasm`:
 
 1. Run `./scripts/build-wasm.sh release`. The script writes the new bundle
    to `src_docs/md/pkg/`.
-2. Run the smoke test against it:
 
-    ```bash
-    mkdir -p crates/wasm/pkg
-    cp src_docs/md/pkg/* crates/wasm/pkg/
-    node crates/wasm/test.mjs
-    ```
+1. Run the smoke test against it:
 
-    The test prints `All tests passed!` at the end. Delete
-    `crates/wasm/pkg/` afterwards.
+   ```bash
+   mkdir -p crates/wasm/pkg
+   cp src_docs/md/pkg/* crates/wasm/pkg/
+   node crates/wasm/test.mjs
+   ```
 
-3. Rebuild the site with `./build.sh docs`.
+   The test prints `All tests passed!` at the end. Delete
+   `crates/wasm/pkg/` afterwards.
+
+1. Rebuild the site with `./build.sh docs`.
 
 ## Code guidelines
 
@@ -123,7 +125,7 @@ tagged source, builds the CLI binaries, the macOS installer and the
 WebAssembly archive, and attaches them to the GitHub release.
 
 !!! warning "Interrupted releases"
-    Registry uploads cannot be undone. If publication stops after the tag
-    was created, check crates.io and PyPI before retrying, and resume only the
-    uploads that are missing. Do not rerun the whole script: it derives the
-    next version from the existing tags.
+Registry uploads cannot be undone. If publication stops after the tag
+was created, check crates.io and PyPI before retrying, and resume only the
+uploads that are missing. Do not rerun the whole script: it derives the
+next version from the existing tags.

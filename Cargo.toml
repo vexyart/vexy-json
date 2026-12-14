@@ -2,15 +2,15 @@
 [workspace]
 resolver = "2"
 members = [
-"crates/core",
-"crates/cli",
-"crates/wasm",
-"crates/serde",
-"crates/test-utils",
-"crates/c-api",
-"crates/python"
+  "crates/core",
+  "crates/cli",
+  "crates/wasm",
+  "crates/serde",
+  "crates/test-utils",
+  "crates/c-api",
+  "crates/python",
 ]
-exclude = [ "bindings/python", "fuzz" ]
+exclude = ["bindings/python", "fuzz"]
 
 
 [package]
@@ -21,19 +21,19 @@ description = "A forgiving JSON parser that accepts non-standard JSON formats"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/vexyart/vexy-json"
 homepage = "https://github.com/vexyart/vexy-json"
-keywords = [ "json", "parser", "forgiving", "relaxed", "lenient" ]
-categories = [ "parsing", "data-structures", "web-programming" ]
+keywords = ["json", "parser", "forgiving", "relaxed", "lenient"]
+categories = ["parsing", "data-structures", "web-programming"]
 readme = "README.md"
-publish = [ "crates-io" ]
+publish = ["crates-io"]
 include = [
-    "/Cargo.toml",
-    "/LICENSE",
-    "/README.md",
-    "/build.rs",
-    "/src/**",
-    "/examples/**",
-    "/tests/**",
-    "/benches/**",
+  "/Cargo.toml",
+  "/LICENSE",
+  "/README.md",
+  "/build.rs",
+  "/src/**",
+  "/examples/**",
+  "/tests/**",
+  "/benches/**",
 ]
 
 
@@ -49,8 +49,8 @@ optional = true
 
 
 [features]
-default = [ "serde" ]
-serde = [ "vexy-json-serde" ]
+default = ["serde"]
+serde = ["vexy-json-serde"]
 
 
 [dev-dependencies]
@@ -64,7 +64,7 @@ quickcheck_macros = "1.0"
 
 [dev-dependencies.criterion]
 version = "0.6"
-features = [ "html_reports" ]
+features = ["html_reports"]
 
 
 [[bench]]

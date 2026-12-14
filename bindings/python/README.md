@@ -53,6 +53,7 @@ print(data)
 ### Functions
 
 #### `parse(input: str) -> Any`
+
 Parse a JSON string with default forgiving options.
 
 ```python
@@ -60,6 +61,7 @@ data = vexy_json.parse('{"key": "value"}')
 ```
 
 #### `parse_with_options(input: str, options: Options) -> Any`
+
 Parse a JSON string with custom options.
 
 ```python
@@ -68,6 +70,7 @@ data = vexy_json.parse_with_options(json_str, opts)
 ```
 
 #### `dumps(obj: Any, indent: int = None, sort_keys: bool = False) -> str`
+
 Serialize a Python object to JSON string.
 
 ```python
@@ -75,6 +78,7 @@ json_str = vexy_json.dumps({"key": "value"}, indent=2)
 ```
 
 #### `load(filename: str, options: Options = None) -> Any`
+
 Load JSON from a file.
 
 ```python
@@ -82,6 +86,7 @@ data = vexy_json.load("config.json")
 ```
 
 #### `dump(obj: Any, filename: str, indent: int = None, sort_keys: bool = False)`
+
 Save Python object as JSON to a file.
 
 ```python
@@ -91,6 +96,7 @@ vexy_json.dump(data, "output.json", indent=2)
 ### Classes
 
 #### `Options`
+
 Parser configuration options.
 
 ```python
@@ -110,10 +116,12 @@ opts = vexy_json.Options(
 ```
 
 Pre-configured options:
+
 - `Options.default()` - All forgiving features enabled (default)
 - `Options.strict()` - Standard JSON only
 
 #### `Parser`
+
 Reusable parser instance for better performance when parsing multiple documents.
 
 ```python

@@ -5,16 +5,19 @@ This directory contains real-world JSON files used for comprehensive benchmarkin
 ## File Categories
 
 ### Small Files (1-10KB)
+
 - Configuration files
 - API responses
 - Package manifests
 
 ### Medium Files (10-100KB)
+
 - API responses with multiple records
 - GeoJSON features
 - Database dumps
 
 ### Large Files (100MB-1GB)
+
 - Complete API datasets
 - Log files
 - Large GeoJSON collections
@@ -22,6 +25,7 @@ This directory contains real-world JSON files used for comprehensive benchmarkin
 ## Usage
 
 These files are used by the benchmark suite to test:
+
 - Parsing performance across different file sizes
 - Memory usage patterns
 - Real-world compatibility
@@ -30,6 +34,7 @@ These files are used by the benchmark suite to test:
 ## Data Sources
 
 Files are collected from:
+
 - Public APIs (Twitter, GitHub, etc.)
 - Open datasets
 - Generated test data
@@ -40,9 +45,9 @@ Files are collected from:
 To add new benchmark data:
 
 1. Place files in the appropriate size category subdirectory
-2. Update the benchmark suite to include the new files
-3. Document the source and characteristics of the data
-4. Ensure no sensitive information is included
+1. Update the benchmark suite to include the new files
+1. Document the source and characteristics of the data
+1. Ensure no sensitive information is included
 
 ## File Naming Convention
 
