@@ -23,7 +23,7 @@ path = "src/main.rs"
 rayon = "1.7"
 colored = "3.0"
 thiserror = "2.0"
-notify = "8.1"
+notify = "9.0"
 dirs = "6.0"
 tempfile = "3.27"
 
