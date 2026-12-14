@@ -37,7 +37,7 @@ jobs:
           # Note: fuzz_target_1 is a template, not included
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Rust nightly
         uses: dtolnay/rust-toolchain@nightly
         with:
